@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mine Software</title>
+<meta name="description" content="Mine Software: MineMap (Android) dan MineGeo (Windows), aplikasi survey dan desain tambang. Bayar mudah lewat QRIS, e-wallet, atau transfer.">
+<link rel="icon" href="assets/logo-minegeo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly product shop: short words, big buttons, clear prices
+   IDEA an app-store shelf for two mining apps, coloured like their own icons
+   PICTURE the two real app icons large in the hero, real MineGeo screenshots and MineMap splash below
+   COLOUR night navy #0b1726 (from both icons), teal #2dd4bf, MineMap orange #ff8a3d, MineGeo indigo #4f46e5; white body
+   TYPE Plus Jakarta Sans for everything, weights doing the work
+   LAYOUT hero: words left, icons right; then video, products side by side, 3 steps, FAQ, contact; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1420);--ink:light-dark(#0e1b2a,#e8f0f6);--mute:light-dark(#526274,#9fb0c0);--line:light-dark(#e1e8ef,#1d2c3d);--soft:light-dark(#f2f6f9,#0f1c2b);--navy:#0b1726;--teal:#2dd4bf;--orange:#ff8a3d;--indigo:#4f46e5;--wa:#1faa59}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:24px;font-weight:800}
+[hidden]{display:none!important}
+p{margin:0}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font:700 17px "Plus Jakarta Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn svg{width:20px;height:20px;flex:none}
+.b-teal{background:var(--teal);color:#062824}
+.b-teal:hover{background:#5eead4}
+.b-line{border-color:#ffffff4d;color:#fff}
+.b-line:hover{border-color:#fff}
+.b-wa{background:var(--wa);color:#fff}
+.b-wa:hover{background:#22c065}
+nav{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:#fff;text-decoration:none;margin-right:auto}
+.brand svg{width:32px;height:32px}
+.nl{display:flex;gap:4px 20px;flex-wrap:wrap}
+.nl a{color:#c9d6e3;text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+.nl a:hover{color:#fff}
+nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+.hero{background:radial-gradient(120% 90% at 85% 30%,#123a4a 0,var(--navy) 60%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800}
+.hero h1 span{color:var(--teal)}
+.hero .lead{font-size:19px;color:#c9d6e3;margin:18px 0 30px;max-width:30em}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:#c9d6e3;font-size:15px;list-style:none;padding:0}
+.ticks li{display:flex;align-items:center;gap:8px}
+.ticks li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%23062824' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat;flex:none}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tile{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:22px;padding:22px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:12px;transition:transform .2s,background .2s}
+.tile:hover{transform:translateY(-4px);background:#ffffff17}
+.tile img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 24px #0006}
+.tile b{font-size:21px}
+.tile span{color:#c9d6e3;font-size:14px}
+.tile .pr{font-size:22px;font-weight:800;color:var(--teal);margin-top:auto;white-space:nowrap}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:30px}
+.head p{color:var(--mute);max-width:34em}
+.vid{background:var(--soft)}
+.vbox{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 20px 50px #0b172633}
+.vbox video,.vbox iframe{width:100%;height:100%;display:block;border:0}
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.shot{background:var(--navy);aspect-ratio:16/10;position:relative;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot.mm{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#173a52,#0a1624)}
+.shot.mm img{object-fit:cover;object-position:50% 56%}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px}
+.dots button{width:44px;height:28px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:#ffffff80}
+.dots button[aria-current=true]::after{background:#fff;width:24px;border-radius:6px}
+.cb{padding:24px;display:flex;flex-direction:column;gap:18px;flex:1}
+.ttl{display:flex;gap:14px;align-items:center}
+.ttl img{width:60px;height:60px;border-radius:15px}
+.ttl p{color:var(--mute);font-size:15px}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.feat li{display:flex;gap:10px;align-items:flex-start}
+.feat li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:7px;background:color-mix(in srgb,var(--c) 18%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%23334155' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.buy{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:20px;border-top:1px solid var(--line)}
+.price{font-size:34px;font-weight:800;line-height:1;white-space:nowrap}
+.price small{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-top:6px}
+.buy .btn{color:#fff;background:var(--c2)}
+.buy .btn:hover{filter:brightness(1.1)}
+.how{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--navy);color:var(--teal);font-weight:800;font-size:20px;margin-bottom:16px}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p{color:var(--mute);font-size:16px}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;align-items:center}
+.pay b{margin-right:4px}
+.chip{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--mute)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);padding-bottom:18px;margin-top:-6px}
+.cta{background:var(--navy);color:#fff}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.cta p{color:#c9d6e3;margin-top:10px}
+footer{background:#07101b;color:#8ea2b6;font-size:14px;padding:22px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:9;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px #0005}
+.wa-float svg{width:30px;height:30px}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.prods{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nl{display:none}.tile img{width:72px;height:72px;border-radius:18px}.tile{padding:16px}.price{font-size:30px}.buy .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#atas">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2dd4bf"/><path d="M7 21.5C8 13 14 9.5 19.5 10.5S26.5 17 24 21.5 13 26 7 21.5Z" fill="none" stroke="#0b1726" stroke-width="2.2"/><path d="M12 20c.6-4 3.6-5.6 6.4-5.1s3.4 3.3 2.3 5.3-5.6 2.4-8.7-.2Z" fill="#0b1726"/><circle cx="16.6" cy="18.4" r="2" fill="#ff8a3d"/></svg>
+      Mine Software
+    </a>
+    <div class="nl">
+      <a href="#produk">Produk</a>
+      <a href="#video">Video</a>
+      <a href="#cara-beli">Cara beli</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn b-wa js-wa" href="#kontak">WhatsApp</a>
+  </div>
+</nav>
+
+<header class="hero band" id="atas">
+  <div class="wrap">
+    <div>
+      <h1>Aplikasi tambang yang <span>mudah dipakai</span>, di HP dan di laptop</h1>
+      <p class="lead">MineMap untuk survey di lapangan. MineGeo untuk olah data, DTM, dan volume di kantor. Sekali bayar, langsung pakai.</p>
+      <div class="row">
+        <a class="btn b-teal" href="#produk">Lihat aplikasi</a>
+        <a class="btn b-line" href="#video">Tonton video</a>
+      </div>
+      <ul class="ticks">
+        <li>Bisa offline di lokasi tambang</li>
+        <li>Tanpa kartu kredit</li>
+        <li>Update gratis</li>
+      </ul>
+    </div>
+    <div class="shelf">
+      <a class="tile" href="#minemap">
+        <img src="assets/logo-minemap.png" alt="Logo MineMap" width="96" height="96">
+        <b>MineMap</b>
+        <span>Android · survey lapangan</span>
+        <span class="pr" data-price="minemap"></span>
+      </a>
+      <a class="tile" href="#minegeo">
+        <img src="assets/logo-minegeo.png" alt="Logo MineGeo" width="96" height="96">
+        <b>MineGeo</b>
+        <span>Windows · olah data &amp; desain</span>
+        <span class="pr" data-price="minegeo"></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band vid" id="video">
+  <div class="wrap">
+    <div class="head">
+      <h2>Lihat cara kerjanya</h2>
+      <p>Video singkat aplikasi saat dipakai.</p>
+    </div>
+    <div class="vbox" id="vbox">
+      <video id="promo" controls playsinline preload="metadata" poster="assets/minegeo-plan.jpg">
+        <source src="assets/promo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="produk">
+  <div class="wrap">
+    <div class="head">
+      <h2>Pilih aplikasi Anda</h2>
+      <p>Bisa dipakai sendiri-sendiri, atau berdua: ambil data di lapangan dengan MineMap, lalu olah di MineGeo.</p>
+    </div>
+    <div class="prods" id="prods"></div>
+  </div>
+</section>
+
+<section class="band how" id="cara-beli">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cara beli, cuma 3 langkah</h2>
+      <p>Link unduhan dan kode lisensi langsung dikirim ke email Anda.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Klik Beli</h3><p>Pilih MineMap atau MineGeo, lalu klik tombol Beli.</p></li>
+      <li><h3>Bayar</h3><p>Pakai QRIS, DANA, OVO, GoPay, ShopeePay, transfer bank, atau bayar di Alfamart.</p></li>
+      <li><h3>Pasang &amp; aktifkan</h3><p>Unduh dari link di email, buka aplikasi, lalu masukkan kode lisensi. Selesai.</p></li>
+    </ol>
+    <div class="pay"><b>Bisa bayar dengan:</b><span class="chip">QRIS</span><span class="chip">DANA</span><span class="chip">OVO</span><span class="chip">GoPay</span><span class="chip">ShopeePay</span><span class="chip">Transfer bank</span><span class="chip">Alfamart</span></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div class="head"><h2>Sering ditanyakan</h2></div>
+    <details><summary>Apakah bisa dipakai tanpa sinyal?</summary><p>Bisa. Internet hanya perlu sekali saat aktivasi. Setelah itu aplikasi jalan offline.</p></details>
+    <details><summary>Saya tidak punya kartu kredit. Bisa beli?</summary><p>Bisa. Bayar pakai QRIS, e-wallet, transfer bank, atau di Alfamart.</p></details>
+    <details><summary>Kalau ada fitur baru, apakah saya dapat?</summary><p>Ya, update gratis. Lisensi tetap aktif setelah update, tidak perlu memasukkan kode lagi.</p></details>
+    <details><summary>Saya ganti HP atau laptop, bagaimana?</summary><p>Kirim kode lisensi Anda lewat WhatsApp. Kami pindahkan ke perangkat baru.</p></details>
+    <details><summary>Muncul peringatan scan saat pasang MineMap?</summary><p>Itu pemeriksaan biasa dari Google Play Protect untuk aplikasi di luar Play Store. Pilih pindai, lalu lanjutkan pemasangan.</p></details>
+    <details><summary>Bisa beli untuk satu tim?</summary><p>Bisa. Hubungi kami lewat WhatsApp untuk beberapa lisensi sekaligus.</p></details>
+  </div>
+</section>
+
+<section class="band cta" id="kontak">
+  <div class="wrap">
+    <div>
+      <h2>Masih ada pertanyaan?</h2>
+      <p>Chat kami di WhatsApp, kami bantu sampai aplikasinya jalan.</p>
+    </div>
+    <a class="btn b-wa js-wa" href="#">Chat WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Mine Software</span>
+    <span>MineMap · MineGeo</span>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" href="#" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+{
+/* ========== PENGATURAN — ubah bagian ini saja ==========
+   mayar   : tempel link produk dari Mayar. Selama kosong, tombol Beli membuka WhatsApp.
+   VIDEO   : upload video ke folder assets dengan nama promo.mp4,
+             ATAU isi YOUTUBE dengan kode video YouTube (contoh 'dQw4w9WgXcQ').      */
+const WA = '6281249272083';
+const YOUTUBE = '';
+const PRODUCTS = [
+  {
+    id:'minemap', name:'MineMap', sub:'Untuk HP Android', logo:'assets/logo-minemap.png',
+    price:'Rp 20.000', per:'sekali bayar · 1 HP', mayar:'', c:'#ff8a3d', c2:'#e8692a',
+    shots:[['assets/minemap-splash.jpg','Tampilan pembuka MineMap']], mm:true,
+    feats:[
+      'GPS dengan koordinat desimal dan DMS',
+      'Peta satelit dan peta offline',
+      'Cek lereng: langsung tahu harus masuk atau keluar',
+      'Buka & simpan SHP, DXF, CSV, STR, GPX',
+      'Ukur azimuth, tracking, dan tampilan 3D'
+    ]
+  },
+  {
+    id:'minegeo', name:'MineGeo', sub:'Untuk laptop / PC Windows', logo:'assets/logo-minegeo.png',
+    price:'Rp 250.000', per:'sekali bayar · 1 laptop', mayar:'', c:'#4f46e5', c2:'#4f46e5',
+    shots:[['assets/minegeo-plan.jpg','MineGeo: tampilan plan dengan kontur DTM'],['assets/minegeo-3d.jpg','MineGeo: tampilan 3D permukaan'],['assets/minegeo-penampang.jpg','MineGeo: penampang dan hitung volume cut/fill']],
+    feats:[
+      'Tampilan plan dan 3D, navigasi mirip Surpac',
+      'Buat DTM dan hitung volume cut/fill',
+      'Penampang (section) dengan sekali klik',
+      'Perintah cepat lewat shortcut keyboard',
+      'Impor data survey, STR, DXF, dan DWG'
+    ]
+  }
+];
+/* ======================================================= */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa = m => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
+
+document.getElementById('prods').innerHTML = PRODUCTS.map(p => {
+  const href = p.mayar || wa(`Halo Mine Software, saya mau beli ${p.name} (${p.price}). Bagaimana cara bayarnya?`);
+  const dots = p.shots.length > 1 ? `<div class="dots">${p.shots.map((s, i) => `<button type="button" data-i="${i}" aria-label="Gambar ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : '';
+  return `<article class="card" id="${p.id}" style="--c:${p.c};--c2:${p.c2}">
+    <div class="shot${p.mm ? ' mm' : ''}"><img src="${esc(p.shots[0][0])}" alt="${esc(p.shots[0][1])}" loading="lazy">${dots}</div>
+    <div class="cb">
+      <div class="ttl"><img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}"><div><h3>${esc(p.name)}</h3><p>${esc(p.sub)}</p></div></div>
+      <ul class="feat">${p.feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+      <div class="buy">
+        <div class="price">${esc(p.price)}<small>${esc(p.per)}</small></div>
+        <a class="btn" href="${esc(href)}" target="_blank" rel="noopener">Beli ${esc(p.name)}</a>
+      </div>
+    </div>
+  </article>`;
+}).join('');
+
+for (const p of PRODUCTS) {
+  const el = document.querySelector(`[data-price="${p.id}"]`);
+  if (el) el.textContent = p.price;
+  const card = document.getElementById(p.id);
+  const img = card.querySelector('.shot img');
+  card.querySelectorAll('.dots button').forEach(b => b.addEventListener('click', () => {
+    const s = p.shots[+b.dataset.i];
+    img.src = s[0]; img.alt = s[1];
+    card.querySelectorAll('.dots button').forEach(x => x.setAttribute('aria-current', x === b));
+  }));
+}
+
+const general = wa('Halo Mine Software, saya mau tanya tentang MineMap / MineGeo.');
+document.querySelectorAll('.js-wa').forEach(a => { a.href = general; a.target = '_blank'; a.rel = 'noopener'; });
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const vbox = document.getElementById('vbox');
+const vsec = document.getElementById('video');
+const hideVideo = () => { vsec.hidden = true; document.querySelectorAll('a[href="#video"]').forEach(a => a.hidden = true); };
+if (YOUTUBE) {
+  vbox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(YOUTUBE)}" title="Video promosi" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+} else {
+  const src = vbox.querySelector('source');
+  src.addEventListener('error', hideVideo);
+  const v = document.getElementById('promo');
+  setTimeout(() => { if (v.networkState === 3) hideVideo(); }, 1500);
+}
+}
+</script>
+</body>
+</html>
