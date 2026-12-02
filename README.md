@@ -8,5 +8,8 @@ Website penjualan MineMap dan MineGeo (GitHub Pages).
 - `YOUTUBE` : kode video YouTube (opsional)
 
 ## Video promosi
-Upload video ke folder `assets` dengan nama **promo.mp4** (maksimal 25 MB lewat web GitHub).
-Bagian video otomatis muncul. Kalau file tidak ada, bagian video disembunyikan.
+Video ada di folder `assets`:
+- `MineGeo_Iklan_v2_musik.mp4`
+- `MineMap_v9.9_Perkenalan_Iklan.mp4`
+
+Kalau ingin mengganti video, upload file baru dengan **nama yang sama persis** (maks. 25 MB lewat web GitHub).
