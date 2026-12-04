@@ -117,11 +117,39 @@ details p{color:var(--mute);padding-bottom:18px;margin-top:-6px}
 .cta p{color:#c9d6e3;margin-top:10px}
 footer{background:#07101b;color:#8ea2b6;font-size:14px;padding:22px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.ov{position:fixed;inset:0;z-index:20;background:#07101bcc;display:grid;place-items:center;padding:16px;overflow-y:auto}
+.md{background:var(--bg);color:var(--ink);width:min(460px,100%);border-radius:22px;padding:26px;box-shadow:0 30px 80px #0008;position:relative}
+.md h3{font-size:22px;margin:0 0 4px}
+.md .sum{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--soft);margin:16px 0 18px}
+.md .sum img{width:44px;height:44px;border-radius:11px}
+.md .sum b{display:block}
+.md .sum .amt{margin-left:auto;font-weight:800;font-size:20px;white-space:nowrap}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-weight:700;font-size:15px}
+.fld small{color:var(--mute);font-size:13px}
+.fld input{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.fld input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #2dd4bf33}
+.md .go{width:100%;background:var(--teal);color:#062824}
+.md .go:hover{background:#5eead4}
+.md .go[disabled]{opacity:.6;cursor:wait}
+.md .err{color:#d63c2f;font-weight:600;font-size:15px;margin:0 0 12px;min-height:0}
+.md .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--mute);cursor:pointer;border-radius:12px}
+.md .x:hover{background:var(--soft)}
+.md .note{color:var(--mute);font-size:13px;margin-top:12px;text-align:center}
+.st{text-align:center}
+.st .ic{width:72px;height:72px;border-radius:50%;margin:6px auto 16px;display:grid;place-items:center;font-size:36px}
+.st .ic.wait{border:5px solid var(--line);border-top-color:var(--teal);animation:spin 1s linear infinite}
+.st .ic.ok{background:#1faa5922;color:#1faa59}
+.st .ic.bad{background:#d63c2f22;color:#d63c2f}
+.st p{color:var(--mute);margin-top:8px}
+.st .code{font:700 clamp(15px,4.6vw,22px) Consolas,monospace;letter-spacing:1px;background:var(--soft);padding:14px 10px;border-radius:12px;margin:16px 0;white-space:nowrap;overflow-x:auto;color:var(--ink)}
+.st .row{justify-content:center;margin-top:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:9;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px #0005}
 .wa-float svg{width:30px;height:30px}
 @media(max-width:880px){.vids{grid-template-columns:minmax(0,1fr)}.vbox.tall{max-width:420px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.prods{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.nl{display:none}.tile img{width:72px;height:72px;border-radius:18px}.tile{padding:16px}.price{font-size:30px}.buy .btn{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}.st .ic.wait{animation-duration:3s}}
 </style>
 </head>
 <body>
@@ -207,14 +235,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <div class="head">
       <h2>Cara beli, cuma 3 langkah</h2>
-      <p>Link unduhan dan kode lisensi langsung dikirim ke email Anda.</p>
+      <p>Otomatis 24 jam. Begitu pembayaran berhasil, kode lisensi dan link unduhan langsung dikirim ke email Anda.</p>
     </div>
     <ol class="steps">
-      <li><h3>Klik Beli</h3><p>Pilih MineMap atau MineGeo, lalu klik tombol Beli.</p></li>
-      <li><h3>Bayar</h3><p>Pakai QRIS, DANA, OVO, GoPay, ShopeePay, transfer bank, atau bayar di Alfamart.</p></li>
-      <li><h3>Pasang &amp; aktifkan</h3><p>Unduh dari link di email, buka aplikasi, lalu masukkan kode lisensi. Selesai.</p></li>
+      <li><h3>Klik Beli &amp; isi email</h3><p>Pilih MineMap atau MineGeo, isi nama dan email Anda.</p></li>
+      <li><h3>Bayar</h3><p>Anda diarahkan ke halaman bayar aman DOKU. Pilih QRIS, e-wallet, transfer bank, atau minimarket.</p></li>
+      <li><h3>Cek email &amp; aktifkan</h3><p>Kode lisensi dan link unduhan masuk ke email. Pasang aplikasi, masukkan kode. Selesai.</p></li>
     </ol>
-    <div class="pay"><b>Bisa bayar dengan:</b><span class="chip">QRIS</span><span class="chip">DANA</span><span class="chip">OVO</span><span class="chip">GoPay</span><span class="chip">ShopeePay</span><span class="chip">Transfer bank</span><span class="chip">Alfamart</span></div>
+    <div class="pay"><b>Bisa bayar dengan:</b><span class="chip">QRIS</span><span class="chip">DANA</span><span class="chip">OVO</span><span class="chip">ShopeePay</span><span class="chip">LinkAja</span><span class="chip">Transfer bank (VA)</span><span class="chip">Alfamart / Indomaret</span></div>
   </div>
 </section>
 
@@ -222,7 +250,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap faq">
     <div class="head"><h2>Sering ditanyakan</h2></div>
     <details><summary>Apakah bisa dipakai tanpa sinyal?</summary><p>Bisa. Internet hanya perlu sekali saat aktivasi. Setelah itu aplikasi jalan offline.</p></details>
-    <details><summary>Saya tidak punya kartu kredit. Bisa beli?</summary><p>Bisa. Bayar pakai QRIS, e-wallet, transfer bank, atau di Alfamart.</p></details>
+    <details><summary>Saya tidak punya kartu kredit. Bisa beli?</summary><p>Bisa. Bayar pakai QRIS (bisa dari semua aplikasi bank &amp; e-wallet), e-wallet, transfer bank, atau di minimarket.</p></details>
+    <details><summary>Sudah bayar tapi email belum masuk?</summary><p>Biasanya email masuk dalam 1–5 menit. Cek juga folder Spam/Promosi. Kalau lebih dari 15 menit, chat WhatsApp kami dengan menyebut nomor pesanan Anda.</p></details>
     <details><summary>Kalau ada fitur baru, apakah saya dapat?</summary><p>Ya, update gratis. Lisensi tetap aktif setelah update, tidak perlu memasukkan kode lagi.</p></details>
     <details><summary>Saya ganti HP atau laptop, bagaimana?</summary><p>Kirim kode lisensi Anda lewat WhatsApp. Kami pindahkan ke perangkat baru.</p></details>
     <details><summary>Muncul peringatan scan saat pasang MineMap?</summary><p>Itu pemeriksaan biasa dari Google Play Protect untuk aplikasi di luar Play Store. Pilih pindai, lalu lanjutkan pemasangan.</p></details>
@@ -248,6 +277,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </footer>
 
+<div class="ov" id="ov" hidden>
+  <div class="md" role="dialog" aria-modal="true" aria-labelledby="mdTitle">
+    <button class="x" type="button" id="mdClose" aria-label="Tutup">×</button>
+    <form id="buyForm" novalidate>
+      <h3 id="mdTitle">Beli aplikasi</h3>
+      <div class="sum"><img id="mdLogo" src="" alt=""><div><b id="mdName"></b><small id="mdSub"></small></div><span class="amt" id="mdPrice"></span></div>
+      <div class="fld"><label for="fName">Nama</label><input id="fName" name="name" autocomplete="name" required maxlength="80"></div>
+      <div class="fld"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"><small>Kode lisensi dan link unduhan dikirim ke email ini.</small></div>
+      <div class="fld"><label for="fPhone">No. WhatsApp <span style="font-weight:500;color:var(--mute)">(opsional)</span></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"></div>
+      <p class="err" id="fErr" role="alert"></p>
+      <button class="btn go" type="submit" id="fGo">Lanjut ke pembayaran</button>
+      <p class="note">Pembayaran diproses aman oleh DOKU.</p>
+    </form>
+    <div class="st" id="stBox" hidden aria-live="polite"></div>
+  </div>
+</div>
+
 <a class="wa-float js-wa" href="#" aria-label="Chat WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
 </a>
@@ -255,13 +301,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <script>
 {
 /* ========== PENGATURAN — ubah bagian ini saja ==========
-   price : harga tiap aplikasi
-   mayar : tempel link produk dari Mayar. Selama kosong, tombol Beli membuka WhatsApp. */
+   API   : URL web app Apps Script (Deploy > Manage deployments, akhiran /exec).
+           Selama kosong, tombol Beli membuka WhatsApp.
+   price : harga yang TAMPIL di website. Harga yang DITAGIH diambil dari
+           tab "Produk" di Google Sheet, jadi samakan keduanya.            */
+const API = '';
 const WA = '6281249272083';
 const PRODUCTS = [
   {
     id:'minemap', name:'MineMap', sub:'Untuk HP Android', logo:'assets/logo-minemap.png',
-    price:'Rp 20.000', per:'sekali bayar · 1 HP', mayar:'', c:'#ff8a3d', c2:'#e8692a',
+    price:'Rp 20.000', per:'sekali bayar · 1 HP', c:'#ff8a3d', c2:'#e8692a',
     shots:[['assets/poster-minemap.jpg','MineMap: aplikasi survey & GIS tambang di genggaman']], mm:true,
     feats:[
       'GPS dengan koordinat desimal dan DMS',
@@ -273,7 +322,7 @@ const PRODUCTS = [
   },
   {
     id:'minegeo', name:'MineGeo', sub:'Untuk laptop / PC Windows', logo:'assets/logo-minegeo.png',
-    price:'Rp 250.000', per:'sekali bayar · 1 laptop', mayar:'', c:'#4f46e5', c2:'#4f46e5',
+    price:'Rp 250.000', per:'sekali bayar · 1 laptop', c:'#4f46e5', c2:'#4f46e5',
     shots:[['assets/minegeo-plan.jpg','MineGeo: tampilan plan dengan kontur DTM'],['assets/minegeo-3d.jpg','MineGeo: tampilan 3D permukaan'],['assets/minegeo-penampang.jpg','MineGeo: penampang dan hitung volume cut/fill']],
     feats:[
       'Tampilan plan dan 3D, navigasi mirip Surpac',
@@ -290,7 +339,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const wa = m => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
 
 document.getElementById('prods').innerHTML = PRODUCTS.map(p => {
-  const href = p.mayar || wa(`Halo Mine Software, saya mau beli ${p.name} (${p.price}). Bagaimana cara bayarnya?`);
+  const href = wa(`Halo Mine Software, saya mau beli ${p.name} (${p.price}). Bagaimana cara bayarnya?`);
   const dots = p.shots.length > 1 ? `<div class="dots">${p.shots.map((s, i) => `<button type="button" data-i="${i}" aria-label="Gambar ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : '';
   return `<article class="card" id="${p.id}" style="--c:${p.c};--c2:${p.c2}">
     <div class="shot${p.mm ? ' mm' : ''}"><img src="${esc(p.shots[0][0])}" alt="${esc(p.shots[0][1])}" loading="lazy">${dots}</div>
@@ -299,7 +348,7 @@ document.getElementById('prods').innerHTML = PRODUCTS.map(p => {
       <ul class="feat">${p.feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
       <div class="buy">
         <div class="price">${esc(p.price)}<small>${esc(p.per)}</small></div>
-        <a class="btn" href="${esc(href)}" target="_blank" rel="noopener">Beli ${esc(p.name)}</a>
+        <a class="btn" href="${esc(href)}" target="_blank" rel="noopener" data-buy="${p.id}">Beli ${esc(p.name)}</a>
       </div>
     </div>
   </article>`;
@@ -320,6 +369,115 @@ for (const p of PRODUCTS) {
 const general = wa('Halo Mine Software, saya mau tanya tentang MineMap / MineGeo.');
 document.querySelectorAll('.js-wa').forEach(a => { a.href = general; a.target = '_blank'; a.rel = 'noopener'; });
 document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- beli & status pembayaran ---------- */
+const ov = document.getElementById('ov');
+const form = document.getElementById('buyForm');
+const stBox = document.getElementById('stBox');
+const fErr = document.getElementById('fErr');
+const fGo = document.getElementById('fGo');
+const fName = document.getElementById('fName'), fEmail = document.getElementById('fEmail'), fPhone = document.getElementById('fPhone');
+let current = null, lastFocus = null, pollTimer = null;
+
+const store = {
+  get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+function openOv() { lastFocus = document.activeElement; ov.hidden = false; document.body.style.overflow = 'hidden'; }
+function closeOv() {
+  ov.hidden = true; document.body.style.overflow = ''; clearTimeout(pollTimer);
+  if (location.search.includes('pesanan=')) history.replaceState(null, '', location.pathname + location.hash);
+  if (lastFocus) lastFocus.focus();
+}
+document.getElementById('mdClose').addEventListener('click', closeOv);
+ov.addEventListener('click', e => { if (e.target === ov) closeOv(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) closeOv(); });
+
+function openBuy(p) {
+  current = p;
+  form.hidden = false; stBox.hidden = true; fErr.textContent = '';
+  document.getElementById('mdTitle').textContent = 'Beli ' + p.name;
+  document.getElementById('mdLogo').src = p.logo;
+  document.getElementById('mdName').textContent = p.name;
+  document.getElementById('mdSub').textContent = p.sub;
+  document.getElementById('mdPrice').textContent = p.price;
+  fName.value = fName.value || store.get('ms_nama');
+  fEmail.value = fEmail.value || store.get('ms_email');
+  openOv();
+  setTimeout(() => (fName.value ? fEmail : fName).focus(), 50);
+}
+
+if (API) document.querySelectorAll('[data-buy]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  openBuy(PRODUCTS.find(p => p.id === a.dataset.buy));
+}));
+
+async function api(body) {
+  const r = await fetch(API, { method: 'POST', body: JSON.stringify(body) }); // text/plain: tanpa preflight CORS
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+[fName, fEmail].forEach(i => i.addEventListener('input', () => { fErr.textContent = ''; }));
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = fName.value.trim(), email = fEmail.value.trim(), phone = fPhone.value.trim();
+  if (name.length < 2) { fErr.textContent = 'Nama wajib diisi.'; fName.focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fErr.textContent = 'Periksa lagi alamat email Anda.'; fEmail.focus(); return; }
+  fErr.textContent = ''; fGo.disabled = true; fGo.textContent = 'Menyiapkan pembayaran…';
+  store.set('ms_nama', name); store.set('ms_email', email);
+  try {
+    const res = await api({ action: 'order', product: current.name, name, email, phone });
+    if (!res.ok) throw new Error(res.error || 'Gagal');
+    store.set('ms_pesanan', res.invoice);
+    fGo.textContent = 'Membuka halaman bayar…';
+    location.href = res.url;
+  } catch (err) {
+    fErr.textContent = (err && err.message && !/^HTTP|Failed|NetworkError|Load failed/.test(err.message)) ? err.message : 'Koneksi gagal. Coba lagi, atau beli lewat WhatsApp.';
+    fGo.disabled = false; fGo.textContent = 'Lanjut ke pembayaran';
+  }
+});
+
+function showStatus(html) { form.hidden = true; stBox.hidden = false; stBox.innerHTML = html; }
+
+async function checkOrder(inv, n) {
+  let res;
+  try { res = await fetch(API + '?action=status&invoice=' + encodeURIComponent(inv)).then(r => r.json()); }
+  catch (e) { res = null; }
+  const waLink = wa('Halo Mine Software, saya sudah bayar pesanan ' + inv + ' tapi belum menerima lisensi.');
+  if (res && res.ok && res.status === 'Lunas') {
+    showStatus(`<div class="ic ok" aria-hidden="true">✓</div><h3>Pembayaran berhasil</h3>
+      <p>Kode lisensi ${esc(res.product)} sudah dikirim ke ${esc(res.email)}. Simpan kode ini:</p>
+      <div class="code">${esc(res.license)}</div>
+      <div class="row">${res.downloadUrl ? `<a class="btn go" href="${esc(res.downloadUrl)}" target="_blank" rel="noopener">Unduh ${esc(res.product)}</a>` : ''}</div>
+      <p style="font-size:13px">Nomor pesanan ${esc(inv)}</p>`);
+    return;
+  }
+  if (res && res.ok && (res.status === 'Kedaluwarsa' || res.status === 'Gagal dibuat')) {
+    showStatus(`<div class="ic bad" aria-hidden="true">!</div><h3>Pembayaran tidak selesai</h3>
+      <p>Waktu pembayaran pesanan ${esc(inv)} sudah habis. Silakan ulangi pembelian.</p>
+      <div class="row"><a class="btn go" href="#produk" id="again">Beli lagi</a></div>`);
+    document.getElementById('again').addEventListener('click', closeOv);
+    return;
+  }
+  if (res && !res.ok) {
+    showStatus(`<div class="ic bad" aria-hidden="true">?</div><h3>Pesanan tidak ditemukan</h3>
+      <p>Hubungi kami lewat WhatsApp dan sebutkan nomor pesanan ${esc(inv)}.</p>
+      <div class="row"><a class="btn b-wa" href="${esc(waLink)}" target="_blank" rel="noopener">Chat WhatsApp</a></div>`);
+    return;
+  }
+  const lama = n >= 60; // ±5 menit
+  showStatus(`<div class="ic wait" aria-hidden="true"></div><h3>Menunggu konfirmasi pembayaran…</h3>
+    <p>${res && res.status === 'Perlu dicek' ? 'Pembayaran Anda sedang kami periksa. Lisensi akan dikirim ke email setelah dicek.' :
+      'Biasanya hanya beberapa detik setelah Anda membayar. Halaman ini akan berubah otomatis.'}</p>
+    ${lama || (res && res.status === 'Perlu dicek') ? `<p>Sudah bayar tapi belum berubah? Lisensi tetap akan dikirim ke email Anda.</p><div class="row"><a class="btn b-wa" href="${esc(waLink)}" target="_blank" rel="noopener">Chat WhatsApp</a></div>` : ''}
+    <p style="font-size:13px">Nomor pesanan ${esc(inv)}</p>`);
+  if (n < 120) pollTimer = setTimeout(() => checkOrder(inv, n + 1), 5000);
+}
+
+const inv = new URLSearchParams(location.search).get('pesanan');
+if (API && inv) { openOv(); showStatus('<div class="ic wait" aria-hidden="true"></div><h3>Memeriksa pembayaran…</h3>'); checkOrder(inv, 0); }
 
 /* hanya satu video berputar dalam satu waktu */
 const vids = [...document.querySelectorAll('.vids video')];
