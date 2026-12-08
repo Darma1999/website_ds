@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mine Software</title>
-<meta name="description" content="Mine Software: MineMap (Android) dan MineGeo (Windows), aplikasi survey dan desain tambang. Bayar mudah lewat QRIS, e-wallet, atau transfer.">
+<meta name="description" content="Mine Software: aplikasi praktis untuk kerja dan keseharian. MineMap & MineGeo untuk survey dan tambang, Catatan Keuangan untuk keuangan keluarga. Sekali bayar pakai QRIS.">
 <link rel="icon" href="assets/logo-minegeo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE friendly product shop: short words, big buttons, clear prices
-   IDEA an app-store shelf for two mining apps, coloured like their own icons
-   PICTURE the two real app icons large in the hero, real MineGeo screenshots and MineMap splash below
+   IDEA a small app store: several apps for work and daily life (mining/survey, personal finance, more later), filtered by category
+   PICTURE the real app icons in the hero shelf, real screenshots on each product card
    COLOUR night navy #0b1726 (from both icons), teal #2dd4bf, MineMap orange #ff8a3d, MineGeo indigo #4f46e5; white body
    TYPE Plus Jakarta Sans for everything, weights doing the work
    LAYOUT hero: words left, icons right; then video, products side by side, 3 steps, FAQ, contact; phone: one column */
@@ -56,7 +56,8 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:#c9d6e3;font-size:15px;list-style:none;padding:0}
 .ticks li{display:flex;align-items:center;gap:8px}
 .ticks li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%23062824' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat;flex:none}
-.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.tile .cat{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
 .tile{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:22px;padding:22px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:12px;transition:transform .2s,background .2s}
 .tile:hover{transform:translateY(-4px);background:#ffffff17}
 .tile img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 24px #0006}
@@ -74,7 +75,15 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .vbox video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 figcaption{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;font-size:15px}
 figcaption img{width:28px;height:28px;border-radius:8px}
-.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:28px}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 26px}
+.fil button{font:600 15px "Plus Jakarta Sans",sans-serif;min-height:42px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.fil button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fil button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c2);margin-bottom:2px}
+.qris{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px;padding:18px 20px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.qris .qb{font:800 22px "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;padding:6px 14px;border-radius:10px;background:var(--navy);color:#fff}
+.qris p{color:var(--mute);font-size:15px;flex:1;min-width:16em}
 .card{border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
 .shot{background:var(--navy);aspect-ratio:16/10;position:relative;overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:cover}
@@ -193,41 +202,39 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <header class="hero band" id="atas">
   <div class="wrap">
     <div>
-      <h1>Aplikasi tambang yang <span>mudah dipakai</span>, di HP dan di laptop</h1>
-      <p class="lead">MineMap untuk survey di lapangan. MineGeo untuk olah data, DTM, dan volume di kantor. Sekali bayar, langsung pakai.</p>
+      <h1>Aplikasi praktis untuk <span>kerja &amp; keseharian</span></h1>
+      <p class="lead">Dari survey tambang di lapangan sampai catatan keuangan keluarga. Pilih aplikasinya, bayar sekali pakai QRIS, langsung pakai.</p>
       <div class="row">
-        <a class="btn b-teal" href="#produk">Lihat aplikasi</a>
+        <a class="btn b-teal" href="#produk">Lihat semua aplikasi</a>
         <a class="btn b-line" href="#video">Tonton video</a>
       </div>
       <ul class="ticks">
-        <li>Bisa offline di lokasi tambang</li>
-        <li>Tanpa kartu kredit</li>
+        <li>Sekali bayar, tanpa langganan</li>
+        <li>Bayar pakai QRIS</li>
         <li>Update gratis</li>
       </ul>
     </div>
-    <div class="shelf">
-      <a class="tile" href="#minemap">
-        <img src="assets/logo-minemap.png" alt="Logo MineMap" width="96" height="96">
-        <b>MineMap</b>
-        <span>Android · survey lapangan</span>
-        <span class="pr" data-price="minemap"></span>
-      </a>
-      <a class="tile" href="#minegeo">
-        <img src="assets/logo-minegeo.png" alt="Logo MineGeo" width="96" height="96">
-        <b>MineGeo</b>
-        <span>Windows · olah data &amp; desain</span>
-        <span class="pr" data-price="minegeo"></span>
-      </a>
-    </div>
+    <div class="shelf" id="shelf"></div>
   </div>
 </header>
 
 <main>
+<section class="band" id="produk">
+  <div class="wrap">
+    <div class="head">
+      <h2>Semua aplikasi</h2>
+      <p>Setiap aplikasi dibeli sendiri-sendiri. Lisensi dan link unduhan langsung dikirim ke email setelah bayar.</p>
+    </div>
+    <div class="fil" id="fil" role="group" aria-label="Kategori aplikasi"></div>
+    <div class="prods" id="prods"></div>
+  </div>
+</section>
+
 <section class="band vid" id="video">
   <div class="wrap">
     <div class="head">
-      <h2>Lihat cara kerjanya</h2>
-      <p>Video singkat MineGeo dan MineMap saat dipakai.</p>
+      <h2>Video aplikasi</h2>
+      <p>Lihat MineGeo dan MineMap saat dipakai di lapangan dan di kantor.</p>
     </div>
     <div class="vids">
       <figure class="vitem">
@@ -242,16 +249,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
-<section class="band" id="produk">
-  <div class="wrap">
-    <div class="head">
-      <h2>Pilih aplikasi Anda</h2>
-      <p>Bisa dipakai sendiri-sendiri, atau berdua: ambil data di lapangan dengan MineMap, lalu olah di MineGeo.</p>
-    </div>
-    <div class="prods" id="prods"></div>
-  </div>
-</section>
-
 <section class="band how" id="cara-beli">
   <div class="wrap">
     <div class="head">
@@ -259,11 +256,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <p>Otomatis 24 jam. Begitu pembayaran berhasil, kode lisensi dan link unduhan langsung dikirim ke email Anda.</p>
     </div>
     <ol class="steps">
-      <li><h3>Klik Beli &amp; isi email</h3><p>Pilih MineMap atau MineGeo, isi nama dan email Anda.</p></li>
-      <li><h3>Bayar</h3><p>Anda diarahkan ke halaman bayar aman DOKU. Pilih QRIS, e-wallet, transfer bank, atau minimarket.</p></li>
+      <li><h3>Klik Beli &amp; isi email</h3><p>Pilih aplikasi yang Anda mau, isi nama dan email.</p></li>
+      <li><h3>Scan QRIS</h3><p>Halaman bayar aman DOKU menampilkan kode QRIS. Scan dari aplikasi bank atau e-wallet apa saja.</p></li>
       <li><h3>Cek email &amp; aktifkan</h3><p>Kode lisensi dan link unduhan masuk ke email. Pasang aplikasi, masukkan kode. Selesai.</p></li>
     </ol>
-    <div class="pay"><b>Bisa bayar dengan:</b><span class="chip">QRIS</span><span class="chip">DANA</span><span class="chip">OVO</span><span class="chip">ShopeePay</span><span class="chip">LinkAja</span><span class="chip">Transfer bank (VA)</span><span class="chip">Alfamart / Indomaret</span></div>
+    <div class="qris"><span class="qb">QRIS</span><p>Satu kode untuk semua: m-banking (BCA, BRI, Mandiri, BNI, BSI, dll.) dan e-wallet (DANA, OVO, GoPay, ShopeePay, LinkAja). Tidak perlu kartu kredit.</p></div>
   </div>
 </section>
 
@@ -304,12 +301,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="band" id="faq">
   <div class="wrap faq">
     <div class="head"><h2>Sering ditanyakan</h2></div>
-    <details><summary>Apakah bisa dipakai tanpa sinyal?</summary><p>Bisa. Internet hanya perlu sekali saat aktivasi. Setelah itu aplikasi jalan offline.</p></details>
-    <details><summary>Saya tidak punya kartu kredit. Bisa beli?</summary><p>Bisa. Bayar pakai QRIS (bisa dari semua aplikasi bank &amp; e-wallet), e-wallet, transfer bank, atau di minimarket.</p></details>
+    <details><summary>Bayarnya pakai apa?</summary><p>Pakai QRIS. Scan dari aplikasi m-banking atau e-wallet apa saja (BCA, BRI, Mandiri, DANA, OVO, GoPay, ShopeePay, dan lainnya). Tidak perlu kartu kredit.</p></details>
+    <details><summary>Apakah bisa dipakai tanpa internet?</summary><p>MineMap dan MineGeo bisa: internet hanya perlu sekali saat aktivasi, setelah itu jalan offline. Catatan Keuangan butuh internet karena datanya disimpan di Google Drive Anda.</p></details>
     <details><summary>Sudah bayar tapi email belum masuk?</summary><p>Biasanya email masuk dalam 1–5 menit. Cek juga folder Spam/Promosi. Kalau lebih dari 15 menit, chat WhatsApp kami dengan menyebut nomor pesanan Anda.</p></details>
     <details><summary>Kalau ada fitur baru, apakah saya dapat?</summary><p>Ya, update gratis. Lisensi tetap aktif setelah update, tidak perlu memasukkan kode lagi.</p></details>
     <details><summary>Saya ganti HP atau laptop, bagaimana?</summary><p>Kirim kode lisensi Anda lewat WhatsApp. Kami pindahkan ke perangkat baru.</p></details>
-    <details><summary>Muncul peringatan scan saat pasang MineMap?</summary><p>Itu pemeriksaan biasa dari Google Play Protect untuk aplikasi di luar Play Store. Pilih pindai, lalu lanjutkan pemasangan.</p></details>
+    <details><summary>Muncul peringatan scan saat pasang aplikasi Android?</summary><p>Itu pemeriksaan biasa dari Google Play Protect untuk aplikasi di luar Play Store. Pilih pindai, lalu lanjutkan pemasangan.</p></details>
     <details><summary>Di mana data Catatan Keuangan disimpan?</summary><p>Di Google Drive Anda sendiri. Saat pertama masuk dengan akun Google, aplikasi membuat spreadsheet "Catatan Keuangan" di Drive Anda. Aplikasi hanya bisa membuka file yang dibuatnya sendiri, dan kami tidak bisa melihat data Anda. Baca <a href="privasi.html">Kebijakan Privasi</a>.</p></details>
     <details><summary>Bisa beli untuk satu tim?</summary><p>Bisa. Hubungi kami lewat WhatsApp untuk beberapa lisensi sekaligus.</p></details>
   </div>
@@ -344,7 +341,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="fld"><label for="fPhone">No. WhatsApp <span style="font-weight:500;color:var(--mute)">(opsional)</span></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"></div>
       <p class="err" id="fErr" role="alert"></p>
       <button class="btn go" type="submit" id="fGo">Lanjut ke pembayaran</button>
-      <p class="note">Pembayaran diproses aman oleh DOKU.</p>
+      <p class="note">Bayar pakai QRIS · diproses aman oleh DOKU.</p>
     </form>
     <div class="st" id="stBox" hidden aria-live="polite"></div>
   </div>
@@ -365,7 +362,7 @@ const API = 'https://script.google.com/macros/s/AKfycbxvWq2TDIHSs9rasyh9V6lA6Hcf
 const WA = '6281249272083';
 const PRODUCTS = [
   {
-    id:'minemap', name:'MineMap', sub:'Untuk HP Android', logo:'assets/logo-minemap.png',
+    id:'minemap', cat:'tambang', name:'MineMap', sub:'Untuk HP Android', short:'Android · survey lapangan', logo:'assets/logo-minemap.png',
     price:'Rp 20.000', per:'sekali bayar · 1 HP', c:'#ff8a3d', c2:'#e8692a',
     shots:[['assets/poster-minemap.jpg','MineMap: aplikasi survey & GIS tambang di genggaman']], mm:true,
     feats:[
@@ -377,7 +374,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id:'minegeo', name:'MineGeo', sub:'Untuk laptop / PC Windows', logo:'assets/logo-minegeo.png',
+    id:'minegeo', cat:'tambang', name:'MineGeo', sub:'Untuk laptop / PC Windows', short:'Windows · olah data & desain', logo:'assets/logo-minegeo.png',
     price:'Rp 250.000', per:'sekali bayar · 1 laptop', c:'#4f46e5', c2:'#4f46e5',
     shots:[['assets/minegeo-plan.jpg','MineGeo: tampilan plan dengan kontur DTM'],['assets/minegeo-3d.jpg','MineGeo: tampilan 3D permukaan'],['assets/minegeo-penampang.jpg','MineGeo: penampang dan hitung volume cut/fill']],
     feats:[
@@ -389,7 +386,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id:'catatan-keuangan', name:'Catatan Keuangan', sub:'Android · data di Google Drive Anda sendiri', logo:'assets/logo-catatan-keuangan.png',
+    id:'catatan-keuangan', cat:'keuangan', name:'Catatan Keuangan', sub:'Android · data di Google Drive Anda sendiri', short:'Android · keuangan keluarga', logo:'assets/logo-catatan-keuangan.png',
     price:'Rp 25.000', per:'sekali bayar · 1 HP', c:'#3730a3', c2:'#3730a3',
     shots:[['assets/catatan-keuangan.jpg','Catatan Keuangan: halaman catat transaksi dan dashboard bulanan']],
     feats:[
@@ -403,16 +400,17 @@ const PRODUCTS = [
 ];
 /* ======================================================= */
 
+const KATEGORI = { tambang: 'Tambang & Survey', keuangan: 'Keuangan' };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa = m => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
 
 document.getElementById('prods').innerHTML = PRODUCTS.map(p => {
   const href = wa(`Halo Mine Software, saya mau beli ${p.name} (${p.price}). Bagaimana cara bayarnya?`);
   const dots = p.shots.length > 1 ? `<div class="dots">${p.shots.map((s, i) => `<button type="button" data-i="${i}" aria-label="Gambar ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : '';
-  return `<article class="card" id="${p.id}" style="--c:${p.c};--c2:${p.c2}">
+  return `<article class="card" id="${p.id}" data-cat="${p.cat}" style="--c:${p.c};--c2:${p.c2}">
     <div class="shot${p.mm ? ' mm' : ''}"><img src="${esc(p.shots[0][0])}" alt="${esc(p.shots[0][1])}" loading="lazy">${dots}</div>
     <div class="cb">
-      <div class="ttl"><img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}"><div><h3>${esc(p.name)}</h3><p>${esc(p.sub)}</p></div></div>
+      <div class="ttl"><img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}"><div><span class="tag">${esc(KATEGORI[p.cat] || '')}</span><h3>${esc(p.name)}</h3><p>${esc(p.sub)}</p></div></div>
       <ul class="feat">${p.feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
       <div class="buy">
         <div class="price">${esc(p.price)}<small>${esc(p.per)}</small></div>
@@ -424,9 +422,24 @@ document.getElementById('prods').innerHTML = PRODUCTS.map(p => {
   </article>`;
 }).join('');
 
+document.getElementById('shelf').innerHTML = PRODUCTS.map(p => `<a class="tile" href="#${p.id}">
+    <img src="${esc(p.logo)}" alt="Logo ${esc(p.name)}" width="96" height="96">
+    <span class="cat">${esc(KATEGORI[p.cat] || '')}</span>
+    <b>${esc(p.name)}</b>
+    <span>${esc(p.short || p.sub)}</span>
+    <span class="pr">${esc(p.price)}</span>
+  </a>`).join('');
+
+const fil = document.getElementById('fil');
+const kats = [['semua', 'Semua']].concat(Object.keys(KATEGORI).filter(k => PRODUCTS.some(p => p.cat === k)).map(k => [k, KATEGORI[k]]));
+fil.innerHTML = kats.map(([k, t], i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('');
+fil.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  fil.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('#prods .card').forEach(c => { c.hidden = !(b.dataset.k === 'semua' || c.dataset.cat === b.dataset.k); });
+});
+
 for (const p of PRODUCTS) {
-  const el = document.querySelector(`[data-price="${p.id}"]`);
-  if (el) el.textContent = p.price;
   const card = document.getElementById(p.id);
   const img = card.querySelector('.shot img');
   card.querySelectorAll('.dots button').forEach(b => b.addEventListener('click', () => {
@@ -538,7 +551,11 @@ form.addEventListener('submit', async e => {
     fGo.textContent = 'Membuka halaman bayar…';
     location.href = res.url;
   } catch (err) {
-    fErr.textContent = (err && err.message && !/^HTTP|Failed|NetworkError|Load failed/.test(err.message)) ? err.message : 'Koneksi gagal. Coba lagi, atau beli lewat WhatsApp.';
+    fErr.textContent = ((err && err.message && !/^HTTP|Failed|NetworkError|Load failed/.test(err.message)) ? err.message : 'Koneksi gagal. Coba lagi.') + ' ';
+    const waBeli = document.createElement('a');
+    waBeli.href = wa(`Halo Mine Software, saya mau beli ${current.name} (${current.price}) tapi halaman bayar gagal dibuka.`);
+    waBeli.target = '_blank'; waBeli.rel = 'noopener'; waBeli.textContent = 'Beli lewat WhatsApp';
+    fErr.appendChild(waBeli);
     fGo.disabled = false; fGo.textContent = 'Lanjut ke pembayaran';
   }
 });
