@@ -67,11 +67,12 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:30px}
 .head p{color:var(--mute);max-width:34em}
 .vid{background:var(--soft)}
-.vids{display:grid;grid-template-columns:minmax(0,2.22fr) minmax(0,1fr);gap:24px;align-items:start}
+.vids{display:grid;grid-template-columns:minmax(0,2.22fr) minmax(0,1fr) minmax(0,.703fr);gap:24px;align-items:start}
 .vitem{margin:0}
 .vbox{border-radius:20px;overflow:hidden;background:#000;box-shadow:0 20px 50px #0b172633}
 .vbox.wide{aspect-ratio:16/9}
 .vbox.tall{aspect-ratio:4/5}
+.vbox.ponsel{aspect-ratio:9/16}
 .vbox video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 figcaption{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;font-size:15px}
 figcaption img{width:28px;height:28px;border-radius:8px}
@@ -182,7 +183,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:9;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px #0005}
 .wa-float svg{width:30px;height:30px}
 .fb .fld{margin-bottom:14px}
-@media(max-width:880px){.fbw{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:minmax(0,1fr)}.vbox.tall{max-width:420px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.prods{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:880px){.fbw{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:minmax(0,1fr)}.vbox.tall{max-width:420px}.vbox.ponsel{max-width:340px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.prods{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fb .row2{grid-template-columns:minmax(0,1fr)}.nl{display:none}.tile img{width:72px;height:72px;border-radius:18px}.tile{padding:16px}.price{font-size:30px}.buy .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}.st .ic.wait{animation-duration:3s}}
 </style>
@@ -240,7 +241,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <div class="head">
       <h2>Video aplikasi</h2>
-      <p>Lihat MineGeo dan MineMap saat dipakai di lapangan dan di kantor.</p>
+      <p>Lihat MineGeo, MineMap, dan Catatan Keuangan saat dipakai di lapangan, di kantor, dan di rumah.</p>
     </div>
     <div class="vids">
       <figure class="vitem">
@@ -250,6 +251,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <figure class="vitem">
         <div class="vbox tall"><video controls playsinline preload="none" poster="assets/poster-minemap.jpg"><source src="assets/MineMap_v9.9_Perkenalan_Iklan.mp4" type="video/mp4"></video></div>
         <figcaption><img src="assets/logo-minemap.png" alt="" width="28" height="28">MineMap · survey lapangan di HP</figcaption>
+      </figure>
+      <figure class="vitem">
+        <div class="vbox ponsel"><video controls playsinline preload="none" poster="assets/poster-catatan-keuangan.jpg"><source src="assets/CatatanKeuangan_Promo.mp4" type="video/mp4"></video></div>
+        <figcaption><img src="assets/logo-catatan-keuangan.png" alt="" width="28" height="28">Catatan Keuangan · keuangan keluarga</figcaption>
       </figure>
     </div>
   </div>
