@@ -1,10 +1,10 @@
 {
-  "build": 4,
-  "ver": "1.4",
-  "notes": "Masuk otomatis tanpa pilih akun lagi, pembaruan di dalam aplikasi",
+  "build": 7,
+  "ver": "1.5",
+  "notes": "pembaruan otomatis dari repo publik, masuk Google tanpa pilih akun",
   "date": "2026-12-08",
   "apk": {
-    "url": "https://darma1999.github.io/website_ds/unduh/CatatanKeuangan.apk",
+    "url": "https://github.com/Darma1999/catatan-keuangan-update/releases/download/v7/CatatanKeuangan.apk",
     "size": 5925904
   }
 }
