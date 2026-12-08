@@ -117,6 +117,25 @@ details p{color:var(--mute);padding-bottom:18px;margin-top:-6px}
 .cta p{color:#c9d6e3;margin-top:10px}
 footer{background:#07101b;color:#8ea2b6;font-size:14px;padding:22px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.fbw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;align-items:start}
+.fbw .lead2{color:var(--mute);margin-top:12px}
+.fbw ul{color:var(--mute);padding-left:20px;margin:16px 0 0}
+.fb{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:24px}
+.fb .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fb select,.fb textarea{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.fb textarea{min-height:130px;resize:vertical}
+.fb select:focus,.fb textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px #2dd4bf33}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2 label{cursor:pointer}
+.chips2 input{position:absolute;opacity:0;pointer-events:none}
+.chips2 span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);font-weight:600;font-size:14px}
+.chips2 input:checked+span{border-color:var(--teal);background:#2dd4bf22}
+.chips2 input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fb .send{background:var(--teal);color:#062824;width:100%}
+.fb .send[disabled]{opacity:.6;cursor:wait}
+.fbmsg{font-weight:600;margin:10px 0 0;min-height:0}
+.fbmsg.ok{color:#1faa59}.fbmsg.err{color:#d63c2f}
 .ov{position:fixed;inset:0;z-index:20;background:#07101bcc;display:grid;place-items:center;padding:16px;overflow-y:auto}
 .md{background:var(--bg);color:var(--ink);width:min(460px,100%);border-radius:22px;padding:26px;box-shadow:0 30px 80px #0008;position:relative}
 .md h3{font-size:22px;margin:0 0 4px}
@@ -147,8 +166,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @keyframes spin{to{transform:rotate(360deg)}}
 .wa-float{position:fixed;right:18px;bottom:18px;z-index:9;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 24px #0005}
 .wa-float svg{width:30px;height:30px}
-@media(max-width:880px){.vids{grid-template-columns:minmax(0,1fr)}.vbox.tall{max-width:420px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.prods{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.nl{display:none}.tile img{width:72px;height:72px;border-radius:18px}.tile{padding:16px}.price{font-size:30px}.buy .btn{width:100%}}
+.fb .fld{margin-bottom:14px}
+@media(max-width:880px){.fbw{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:minmax(0,1fr)}.vbox.tall{max-width:420px}.hero .wrap{grid-template-columns:minmax(0,1fr)}.prods{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fb .row2{grid-template-columns:minmax(0,1fr)}.nl{display:none}.tile img{width:72px;height:72px;border-radius:18px}.tile{padding:16px}.price{font-size:30px}.buy .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}.st .ic.wait{animation-duration:3s}}
 </style>
 </head>
@@ -163,6 +183,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <a href="#produk">Produk</a>
       <a href="#video">Video</a>
       <a href="#cara-beli">Cara beli</a>
+      <a href="#saran">Saran</a>
       <a href="#faq">FAQ</a>
     </div>
     <a class="btn b-wa js-wa" href="#kontak">WhatsApp</a>
@@ -243,6 +264,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <li><h3>Cek email &amp; aktifkan</h3><p>Kode lisensi dan link unduhan masuk ke email. Pasang aplikasi, masukkan kode. Selesai.</p></li>
     </ol>
     <div class="pay"><b>Bisa bayar dengan:</b><span class="chip">QRIS</span><span class="chip">DANA</span><span class="chip">OVO</span><span class="chip">ShopeePay</span><span class="chip">LinkAja</span><span class="chip">Transfer bank (VA)</span><span class="chip">Alfamart / Indomaret</span></div>
+  </div>
+</section>
+
+<section class="band how" id="saran">
+  <div class="wrap fbw">
+    <div>
+      <h2>Saran &amp; masukan</h2>
+      <p class="lead2">Punya ide fitur, menemukan error, atau ada pertanyaan? Tulis di sini. Setiap pesan kami baca dan dipakai untuk memperbaiki aplikasi.</p>
+      <ul>
+        <li>Laporan error lebih cepat ditangani kalau Anda menyebut versi aplikasi dan langkah yang dilakukan.</li>
+        <li>Isi email kalau ingin kami balas.</li>
+      </ul>
+    </div>
+    <form class="fb" id="fbForm" novalidate>
+      <div class="row2">
+        <div class="fld"><label for="fbApp">Aplikasi</label>
+          <select id="fbApp" required>
+            <option value="">Pilih aplikasi…</option>
+            <option>MineMap</option><option>MineGeo</option><option>Catatan Keuangan</option><option>Website / Lainnya</option>
+          </select></div>
+        <div class="fld"><label for="fbName">Nama <span style="font-weight:500;color:var(--mute)">(opsional)</span></label><input id="fbName" autocomplete="name" maxlength="80"></div>
+      </div>
+      <div class="fld"><span style="font-weight:700;font-size:15px">Jenis</span>
+        <div class="chips2" role="radiogroup" aria-label="Jenis pesan">
+          <label><input type="radio" name="fbType" value="Saran fitur" checked><span>Saran fitur</span></label>
+          <label><input type="radio" name="fbType" value="Laporan error"><span>Laporan error</span></label>
+          <label><input type="radio" name="fbType" value="Pertanyaan"><span>Pertanyaan</span></label>
+        </div></div>
+      <div class="fld"><label for="fbMsg">Pesan</label><textarea id="fbMsg" maxlength="3000" required placeholder="Tulis saran atau masalah yang Anda alami…"></textarea></div>
+      <div class="fld"><label for="fbEmail">Email <span style="font-weight:500;color:var(--mute)">(opsional, untuk balasan)</span></label><input id="fbEmail" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+      <div class="hp" aria-hidden="true"><label for="fbWeb">Website</label><input id="fbWeb" tabindex="-1" autocomplete="off"></div>
+      <button class="btn send" type="submit" id="fbSend">Kirim pesan</button>
+      <p class="fbmsg" id="fbMsgOut" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -331,6 +386,18 @@ const PRODUCTS = [
       'Perintah cepat lewat shortcut keyboard',
       'Impor data survey, STR, DXF, dan DWG'
     ]
+  },
+  {
+    id:'catatan-keuangan', name:'Catatan Keuangan', sub:'Android · data di Google Drive Anda sendiri', logo:'assets/logo-catatan-keuangan.png',
+    price:'Segera hadir', per:'versi untuk umum sedang disiapkan', c:'#3730a3', c2:'#3730a3', soon:true,
+    shots:[['assets/catatan-keuangan.jpg','Catatan Keuangan']],
+    feats:[
+      'Catat pemasukan & pengeluaran harian dengan cepat',
+      'Dashboard bulanan dengan anggaran per kategori dan sub-kategori',
+      'Pisahkan keuangan pribadi, pasangan, anak, dan lainnya',
+      'Halaman investasi',
+      'Data tersimpan di Google Sheet milik Anda sendiri, bukan di server kami'
+    ]
   }
 ];
 /* ======================================================= */
@@ -348,7 +415,9 @@ document.getElementById('prods').innerHTML = PRODUCTS.map(p => {
       <ul class="feat">${p.feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
       <div class="buy">
         <div class="price">${esc(p.price)}<small>${esc(p.per)}</small></div>
-        <a class="btn" href="${esc(href)}" target="_blank" rel="noopener" data-buy="${p.id}">Beli ${esc(p.name)}</a>
+        ${p.soon
+          ? `<a class="btn" href="${esc(wa('Halo Mine Software, kabari saya kalau ' + p.name + ' sudah bisa dibeli.'))}" target="_blank" rel="noopener">Kabari saya</a>`
+          : `<a class="btn" href="${esc(href)}" target="_blank" rel="noopener" data-buy="${p.id}">Beli ${esc(p.name)}</a>`}
       </div>
     </div>
   </article>`;
@@ -366,9 +435,43 @@ for (const p of PRODUCTS) {
   }));
 }
 
-const general = wa('Halo Mine Software, saya mau tanya tentang MineMap / MineGeo.');
+const general = wa('Halo Mine Software, saya mau tanya tentang aplikasi Anda.');
 document.querySelectorAll('.js-wa').forEach(a => { a.href = general; a.target = '_blank'; a.rel = 'noopener'; });
 document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- saran & masukan ---------- */
+{
+  const f = document.getElementById('fbForm');
+  const out = document.getElementById('fbMsgOut');
+  const send = document.getElementById('fbSend');
+  const say = (t, c) => { out.textContent = t; out.className = 'fbmsg ' + (c || ''); };
+  // tombol "Kabari"/link #saran?app=... bisa memilih aplikasi otomatis
+  document.querySelectorAll('[data-saran]').forEach(a => a.addEventListener('click', () => { document.getElementById('fbApp').value = a.dataset.saran; }));
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const app = document.getElementById('fbApp').value;
+    const msg = document.getElementById('fbMsg').value.trim();
+    const email = document.getElementById('fbEmail').value.trim();
+    if (!app) { say('Pilih aplikasinya dulu.', 'err'); document.getElementById('fbApp').focus(); return; }
+    if (msg.length < 5) { say('Tulis pesan minimal 5 huruf.', 'err'); document.getElementById('fbMsg').focus(); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Periksa lagi alamat email Anda.', 'err'); return; }
+    if (!API) { location.href = wa('Saran untuk ' + app + ': ' + msg); return; }
+    send.disabled = true; send.textContent = 'Mengirim…'; say('');
+    try {
+      const r = await fetch(API, { method: 'POST', body: JSON.stringify({
+        action: 'saran', app, type: (f.querySelector('input[name=fbType]:checked') || {}).value,
+        message: msg, name: document.getElementById('fbName').value.trim(), email, web: document.getElementById('fbWeb').value
+      }) }).then(x => x.json());
+      if (!r.ok) throw new Error(r.error || 'Gagal');
+      f.reset();
+      say('Terima kasih! Pesan Anda sudah kami terima' + (email ? ' dan akan dibalas lewat email.' : '.'), 'ok');
+    } catch (err) {
+      say(err && err.message && !/fetch|network|load/i.test(err.message) ? err.message : 'Gagal mengirim. Coba lagi atau hubungi WhatsApp.', 'err');
+    } finally {
+      send.disabled = false; send.textContent = 'Kirim pesan';
+    }
+  });
+}
 
 /* ---------- beli & status pembayaran ---------- */
 const ov = document.getElementById('ov');
