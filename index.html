@@ -202,7 +202,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <a href="#saran">Saran</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="btn b-wa js-wa" href="#kontak">WhatsApp</a>
+    <a class="btn b-line" href="#kontak" style="min-height:42px;padding:0 18px">Bantuan</a>
   </div>
 </nav>
 
@@ -319,17 +319,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <details><summary>Saya ganti HP atau laptop, bagaimana?</summary><p>Kirim kode lisensi Anda lewat WhatsApp. Kami pindahkan ke perangkat baru.</p></details>
     <details><summary>Muncul peringatan scan saat pasang aplikasi Android?</summary><p>Itu pemeriksaan biasa dari Google Play Protect untuk aplikasi di luar Play Store. Pilih pindai, lalu lanjutkan pemasangan.</p></details>
     <details><summary>Di mana data Catatan Keuangan disimpan?</summary><p>Di Google Drive Anda sendiri. Saat pertama masuk dengan akun Google, aplikasi membuat spreadsheet "Catatan Keuangan" di Drive Anda. Aplikasi hanya bisa membuka file yang dibuatnya sendiri, dan kami tidak bisa melihat data Anda. Baca <a href="privasi.html">Kebijakan Privasi</a>.</p></details>
-    <details><summary>Bisa beli untuk satu tim?</summary><p>Bisa. Hubungi kami lewat WhatsApp untuk beberapa lisensi sekaligus.</p></details>
+    <details><summary>Bisa beli untuk satu tim?</summary><p>Bisa. Satu lisensi berlaku untuk satu perangkat, jadi beli lewat tombol Beli sebanyak perangkat yang dipakai. Setiap pembelian mendapat kode lisensi sendiri di email.</p></details>
   </div>
 </section>
 
 <section class="band cta" id="kontak">
   <div class="wrap">
     <div>
-      <h2>Masih ada pertanyaan?</h2>
-      <p>Chat kami di WhatsApp, kami bantu sampai aplikasinya jalan.</p>
+      <h2>Butuh bantuan?</h2>
+      <p>Ada kendala aktivasi, pemasangan, atau email lisensi belum masuk? Chat kami di WhatsApp.<br>Untuk membeli, cukup tekan tombol Beli: lisensi dikirim otomatis ke email.</p>
     </div>
-    <a class="btn b-wa js-wa" href="#">Chat WhatsApp</a>
+    <a class="btn b-wa js-wa" href="#">Chat bantuan</a>
   </div>
 </section>
 </main>
@@ -358,15 +358,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </div>
 
-<a class="wa-float js-wa" href="#" aria-label="Chat WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
-</a>
+
 
 <script>
 {
 /* ========== PENGATURAN — ubah bagian ini saja ==========
    API   : URL web app Apps Script (Deploy > Manage deployments, akhiran /exec).
-           Selama kosong, tombol Beli membuka WhatsApp.
+           Pembelian hanya lewat formulir + halaman bayar DOKU (QRIS); WhatsApp khusus bantuan.
    price : harga yang TAMPIL di website. Harga yang DITAGIH diambil dari
            tab "Produk" di Google Sheet, jadi samakan keduanya.            */
 const API = 'https://script.google.com/macros/s/AKfycbxvWq2TDIHSs9rasyh9V6lA6HcfmHAL3LY2TkC0D-w7fjzu11G8ZjDouKiorK4a4wzp/exec';
@@ -419,7 +417,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const wa = m => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
 
 document.getElementById('prods').innerHTML = PRODUCTS.map(p => {
-  const href = wa(`Halo Mine Software, saya mau beli ${p.name} (${p.price}). Bagaimana cara bayarnya?`);
   const dots = p.shots.length > 1 ? `<div class="dots">${p.shots.map((s, i) => `<button type="button" data-i="${i}" aria-label="Gambar ${i + 1}" aria-current="${i === 0}"></button>`).join('')}</div>` : '';
   return `<article class="card" id="${p.id}" data-cat="${p.cat}" style="--c:${p.c};--c2:${p.c2}">
     <div class="shot${p.mm ? ' mm' : ''}"><img src="${esc(p.shots[0][0])}" alt="${esc(p.shots[0][1])}" loading="lazy">${dots}</div>
@@ -430,7 +427,7 @@ document.getElementById('prods').innerHTML = PRODUCTS.map(p => {
         <div>${coret(p)}<div class="price">${esc(p.price)}<small>${esc(p.per)}</small></div></div>
         ${p.soon
           ? `<a class="btn" href="${esc(wa('Halo Mine Software, kabari saya kalau ' + p.name + ' sudah bisa dibeli.'))}" target="_blank" rel="noopener">Kabari saya</a>`
-          : `<a class="btn" href="${esc(href)}" target="_blank" rel="noopener" data-buy="${p.id}">Beli ${esc(p.name)}</a>`}
+          : `<a class="btn" href="#${p.id}" role="button" data-buy="${p.id}">Beli ${esc(p.name)}</a>`}
       </div>
     </div>
   </article>`;
@@ -463,7 +460,7 @@ for (const p of PRODUCTS) {
   }));
 }
 
-const general = wa('Halo Mine Software, saya mau tanya tentang aplikasi Anda.');
+const general = wa('Halo Mine Software, saya butuh bantuan untuk aplikasi ');
 document.querySelectorAll('.js-wa').forEach(a => { a.href = general; a.target = '_blank'; a.rel = 'noopener'; });
 document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -538,7 +535,7 @@ function openBuy(p) {
   setTimeout(() => (fName.value ? fEmail : fName).focus(), 50);
 }
 
-if (API) document.querySelectorAll('[data-buy]').forEach(a => a.addEventListener('click', e => {
+document.querySelectorAll('[data-buy]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
   openBuy(PRODUCTS.find(p => p.id === a.dataset.buy));
 }));
@@ -565,11 +562,9 @@ form.addEventListener('submit', async e => {
     fGo.textContent = 'Membuka halaman bayar…';
     location.href = res.url;
   } catch (err) {
-    fErr.textContent = ((err && err.message && !/^HTTP|Failed|NetworkError|Load failed/.test(err.message)) ? err.message : 'Koneksi gagal. Coba lagi.') + ' ';
-    const waBeli = document.createElement('a');
-    waBeli.href = wa(`Halo Mine Software, saya mau beli ${current.name} (${current.price}) tapi halaman bayar gagal dibuka.`);
-    waBeli.target = '_blank'; waBeli.rel = 'noopener'; waBeli.textContent = 'Beli lewat WhatsApp';
-    fErr.appendChild(waBeli);
+    fErr.textContent = (err && err.message && !/^HTTP|Failed|NetworkError|Load failed/.test(err.message))
+      ? 'Halaman bayar belum bisa dibuka. Coba lagi beberapa menit lagi.'
+      : 'Koneksi gagal. Periksa internet lalu coba lagi.';
     fGo.disabled = false; fGo.textContent = 'Lanjut ke pembayaran';
   }
 });
