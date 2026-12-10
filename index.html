@@ -76,6 +76,11 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .vbox video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 figcaption{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;font-size:15px}
 figcaption img{width:28px;height:28px;border-radius:8px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin-top:28px}
+.guide>div{padding:20px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
+.guide h3{font-size:19px;margin:0 0 4px}.guide .for{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.03em;text-transform:uppercase}
+.guide ol{margin:8px 0 0;padding-left:20px;line-height:1.6;font-size:15.5px}.guide li+li{margin-top:6px}
+.gnote{margin-top:18px;color:var(--mute);font-size:15px}
 .dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
 .dli{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
 .dli img{width:56px;height:56px;border-radius:14px;flex:none}
@@ -275,7 +280,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <ol class="steps">
       <li><h3>Klik Beli &amp; isi email</h3><p>Pilih aplikasi yang Anda mau, isi nama dan email.</p></li>
       <li><h3>Scan QRIS</h3><p>Halaman bayar aman DOKU menampilkan kode QRIS. Scan dari aplikasi bank atau e-wallet apa saja.</p></li>
-      <li><h3>Cek email &amp; aktifkan</h3><p>Kode lisensi dan link unduhan masuk ke email. Pasang aplikasi, masukkan kode. Selesai.</p></li>
+      <li><h3>Cek email, unduh &amp; aktifkan</h3><p>Kode lisensi masuk ke email. Unduh aplikasinya di bagian <a href="#unduh">Unduh</a>, pasang, lalu masukkan kodenya. Selesai.</p></li>
     </ol>
     <div class="qris"><span class="qb">QRIS</span><p>Satu kode untuk semua: m-banking (BCA, BRI, Mandiri, BNI, BSI, dll.) dan e-wallet (DANA, OVO, GoPay, ShopeePay, LinkAja). Tidak perlu kartu kredit.</p></div>
   </div>
@@ -322,6 +327,37 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <p>Sudah membeli? Unduh versi terbaru di sini, lalu masukkan kode lisensi dari email saat aplikasi pertama kali dibuka.</p>
     </div>
     <div class="dl" id="dlList"></div>
+    <div class="guide">
+      <div>
+        <h3>Setelah bayar</h3>
+        <ol>
+          <li>Buka email Anda. Cari email dari <b>Mine Software</b> berjudul "Kode lisensi …". Kalau tidak ada, cek folder <b>Spam</b> atau <b>Promosi</b>.</li>
+          <li>Salin <b>kode lisensi</b> di email itu (contoh: MMAP-XXXX-XXXX-XXXX).</li>
+          <li>Tekan tombol <b>Unduh</b> di atas sesuai aplikasi yang dibeli.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Pasang di HP Android</h3>
+        <p class="for">MineMap · Catatan Keuangan</p>
+        <ol>
+          <li>Untuk MineMap, halaman GitHub terbuka: ketuk file berakhiran <b>.apk</b>. Catatan Keuangan langsung terunduh.</li>
+          <li>Buka file yang terunduh. Bila diminta, izinkan <b>"Instal aplikasi tidak dikenal"</b> untuk browser Anda.</li>
+          <li>Bila muncul pemeriksaan Play Protect, pilih <b>Pindai</b> lalu <b>Tetap instal</b>.</li>
+          <li>Buka aplikasi, tempel kode lisensi, tekan <b>Aktifkan</b> (perlu internet sekali).</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Pasang di laptop Windows</h3>
+        <p class="for">MineGeo</p>
+        <ol>
+          <li>Halaman GitHub terbuka: klik file <b>MineGeo-Setup-….exe</b>.</li>
+          <li>Jalankan file itu. Bila muncul "Windows protected your PC", klik <b>More info</b> lalu <b>Run anyway</b>.</li>
+          <li>Ikuti pemasangan sampai selesai.</li>
+          <li>Buka MineGeo, tempel kode lisensi, klik <b>Aktifkan</b> (perlu internet sekali).</li>
+        </ol>
+      </div>
+    </div>
+    <p class="gnote">Email tidak masuk dalam 15 menit atau gagal aktivasi? <a href="#kontak">Hubungi bantuan</a> dan sebutkan nomor pesanan Anda.</p>
   </div>
 </section>
 
@@ -603,6 +639,7 @@ async function checkOrder(inv, n) {
       <p>Kode lisensi ${esc(res.product)} sudah dikirim ke ${esc(res.email)}. Simpan kode ini:</p>
       <div class="code">${esc(res.license)}</div>
       <div class="row">${(() => { const pr = PRODUCTS.find(x => x.name === res.product) || {}; const u = res.downloadUrl || pr.dl; return u ? `<a class="btn go" href="${esc(u)}" target="_blank" rel="noopener">Unduh ${esc(res.product)}</a>` : ''; })()}</div>
+      <p>Langkah berikutnya: tekan Unduh, pasang aplikasinya, lalu masukkan kode di atas saat aplikasi pertama kali dibuka. <a href="#unduh" onclick="document.getElementById('mdClose').click()">Lihat panduan pemasangan</a>.</p>
       <p style="font-size:13px">Nomor pesanan ${esc(inv)}</p>`);
     return;
   }
