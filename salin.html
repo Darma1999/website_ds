@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Salin link unduhan – Mine Software</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:17px/1.5 system-ui,sans-serif;background:light-dark(#f2f6f9,#0a1420);color:light-dark(#0e1b2a,#e8f0f6)}
+main{max-width:560px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:24px;margin:0 0 6px}
+p{margin:0 0 18px;color:light-dark(#526274,#9fb0c0)}
+.k{background:light-dark(#fff,#0f1c2b);border:1px solid light-dark(#e1e8ef,#1d2c3d);border-radius:16px;padding:16px;margin-bottom:14px}
+.k b{display:block;font-size:18px}
+.k small{display:block;margin:2px 0 10px;color:light-dark(#526274,#9fb0c0)}
+.k code{display:block;font-size:12.5px;word-break:break-all;padding:10px;border-radius:10px;background:light-dark(#f2f6f9,#0a1420);margin-bottom:10px}
+button{width:100%;min-height:52px;border:0;border-radius:12px;background:#4f46e5;color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer}
+button.ok{background:#059669}
+</style>
+</head>
+<body>
+<main>
+  <h1>Salin link unduhan</h1>
+  <p>Tekan <b>Salin</b>, lalu tempel di sheet <b>Lisensi Mine Software</b> → tab <b>Produk</b> → kolom <b>Link unduhan</b> (kolom G) pada baris aplikasinya.</p>
+  <div id="daftar"></div>
+</main>
+<script>
+const L = [
+  ['MineMap', 'Baris MineMap, kolom G', 'https://github.com/Darma1999/minemap-update/releases/latest/download/MineMap.apk'],
+  ['MineGeo', 'Baris MineGeo, kolom G', 'https://github.com/Darma1999/minegeo-releases/releases/latest/download/MineGeo-Setup.exe'],
+  ['Catatan Keuangan', 'Sudah terisi, tidak perlu diubah', 'https://github.com/Darma1999/catatan-keuangan-update/releases/latest/download/CatatanKeuangan.apk']
+];
+const d = document.getElementById('daftar');
+L.forEach(([n, ket, u]) => {
+  const k = document.createElement('div'); k.className = 'k';
+  k.innerHTML = '<b></b><small></small><code></code><button type="button">Salin link ' + n + '</button>';
+  k.querySelector('b').textContent = n; k.querySelector('small').textContent = ket; k.querySelector('code').textContent = u;
+  const btn = k.querySelector('button');
+  btn.onclick = async () => {
+    try { await navigator.clipboard.writeText(u); }
+    catch (e) { const t = document.createElement('textarea'); t.value = u; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    btn.textContent = '✓ Tersalin – tempel di kolom G'; btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = 'Salin link ' + n; btn.classList.remove('ok'); }, 4000);
+  };
+  d.appendChild(k);
+});
+</script>
+</body>
+</html>
