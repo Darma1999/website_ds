@@ -76,6 +76,11 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 .vbox video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 figcaption{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700;font-size:15px}
 figcaption img{width:28px;height:28px;border-radius:8px}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.dli{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.dli img{width:56px;height:56px;border-radius:14px;flex:none}
+.dli div{flex:1;min-width:0}.dli b{display:block}.dli small{color:var(--mute);font-size:13.5px}
+.dli .btn{min-height:44px;padding:0 16px;font-size:15px;background:var(--navy);color:#fff}
 .prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:28px}
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 26px}
 .fil button{font:600 15px "Plus Jakarta Sans",sans-serif;min-height:42px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -199,6 +204,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <a href="#produk">Produk</a>
       <a href="#video">Video</a>
       <a href="#cara-beli">Cara beli</a>
+      <a href="#unduh">Unduh</a>
       <a href="#saran">Saran</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -264,7 +270,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <div class="head">
       <h2>Cara beli, cuma 3 langkah</h2>
-      <p>Otomatis 24 jam. Begitu pembayaran berhasil, kode lisensi dan link unduhan langsung dikirim ke email Anda.</p>
+      <p>Otomatis 24 jam. Begitu pembayaran berhasil, kode lisensi langsung dikirim ke email Anda. Aplikasinya diunduh di bagian <a href="#unduh">Unduh</a>.</p>
     </div>
     <ol class="steps">
       <li><h3>Klik Beli &amp; isi email</h3><p>Pilih aplikasi yang Anda mau, isi nama dan email.</p></li>
@@ -306,6 +312,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <button class="btn send" type="submit" id="fbSend">Kirim pesan</button>
       <p class="fbmsg" id="fbMsgOut" role="status" aria-live="polite"></p>
     </form>
+  </div>
+</section>
+
+<section class="band" id="unduh">
+  <div class="wrap">
+    <div class="head">
+      <h2>Unduh aplikasi</h2>
+      <p>Sudah membeli? Unduh versi terbaru di sini, lalu masukkan kode lisensi dari email saat aplikasi pertama kali dibuka.</p>
+    </div>
+    <div class="dl" id="dlList"></div>
   </div>
 </section>
 
@@ -371,7 +387,7 @@ const API = 'https://script.google.com/macros/s/AKfycbxvWq2TDIHSs9rasyh9V6lA6Hcf
 const WA = '6281249272083';
 const PRODUCTS = [
   {
-    id:'minemap', cat:'tambang', name:'MineMap', sub:'Untuk HP Android', short:'Android · survey lapangan', logo:'assets/logo-minemap.png',
+    id:'minemap', dl:'https://github.com/Darma1999/minemap-update/releases/latest', dlNote:'APK Android', cat:'tambang', name:'MineMap', sub:'Untuk HP Android', short:'Android · survey lapangan', logo:'assets/logo-minemap.png',
     price:'Rp 20.000', was:'Rp 150.000', per:'sekali bayar · 1 HP', c:'#ff8a3d', c2:'#e8692a',
     shots:[['assets/poster-minemap.jpg','MineMap: aplikasi survey & GIS tambang di genggaman']], mm:true,
     feats:[
@@ -383,7 +399,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id:'minegeo', cat:'tambang', name:'MineGeo', sub:'Untuk laptop / PC Windows', short:'Windows · olah data & desain', logo:'assets/logo-minegeo.png',
+    id:'minegeo', dl:'https://github.com/Darma1999/minegeo-releases/releases/latest', dlNote:'Installer Windows (.exe)', cat:'tambang', name:'MineGeo', sub:'Untuk laptop / PC Windows', short:'Windows · olah data & desain', logo:'assets/logo-minegeo.png',
     price:'Rp 250.000', was:'Rp 10.000.000', per:'sekali bayar · 1 laptop', c:'#4f46e5', c2:'#4f46e5',
     shots:[['assets/minegeo-plan.jpg','MineGeo: tampilan plan dengan kontur DTM'],['assets/minegeo-3d.jpg','MineGeo: tampilan 3D permukaan'],['assets/minegeo-penampang.jpg','MineGeo: penampang dan hitung volume cut/fill']],
     feats:[
@@ -395,7 +411,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id:'catatan-keuangan', cat:'keuangan', name:'Catatan Keuangan', sub:'Android · data di Google Drive Anda sendiri', short:'Android · keuangan keluarga', logo:'assets/logo-catatan-keuangan.png',
+    id:'catatan-keuangan', dl:'https://github.com/Darma1999/catatan-keuangan-update/releases/latest/download/CatatanKeuangan.apk', dlNote:'APK Android', cat:'keuangan', name:'Catatan Keuangan', sub:'Android · data di Google Drive Anda sendiri', short:'Android · keuangan keluarga', logo:'assets/logo-catatan-keuangan.png',
     price:'Rp 25.000', was:'Rp 150.000', per:'sekali bayar · 1 HP', c:'#3730a3', c2:'#3730a3',
     shots:[['assets/catatan-keuangan.jpg','Catatan Keuangan: halaman catat transaksi dan dashboard bulanan']],
     feats:[
@@ -440,6 +456,12 @@ document.getElementById('shelf').innerHTML = PRODUCTS.map(p => `<a class="tile" 
     <span>${esc(p.short || p.sub)}</span>
     <span class="pr">${p.was ? `<s class="was1">${esc(p.was)}</s>` : ''}${esc(p.price)}</span>
   </a>`).join('');
+
+document.getElementById('dlList').innerHTML = PRODUCTS.filter(p => p.dl).map(p => `<div class="dli">
+    <img src="${esc(p.logo)}" alt="">
+    <div><b>${esc(p.name)}</b><small>${esc(p.dlNote || '')} · versi terbaru</small></div>
+    <a class="btn" href="${esc(p.dl)}" target="_blank" rel="noopener">Unduh</a>
+  </div>`).join('');
 
 const fil = document.getElementById('fil');
 const kats = [['semua', 'Semua']].concat(Object.keys(KATEGORI).filter(k => PRODUCTS.some(p => p.cat === k)).map(k => [k, KATEGORI[k]]));
@@ -580,7 +602,7 @@ async function checkOrder(inv, n) {
     showStatus(`<div class="ic ok" aria-hidden="true">✓</div><h3>Pembayaran berhasil</h3>
       <p>Kode lisensi ${esc(res.product)} sudah dikirim ke ${esc(res.email)}. Simpan kode ini:</p>
       <div class="code">${esc(res.license)}</div>
-      <div class="row">${res.downloadUrl ? `<a class="btn go" href="${esc(res.downloadUrl)}" target="_blank" rel="noopener">Unduh ${esc(res.product)}</a>` : ''}</div>
+      <div class="row">${(() => { const pr = PRODUCTS.find(x => x.name === res.product) || {}; const u = res.downloadUrl || pr.dl; return u ? `<a class="btn go" href="${esc(u)}" target="_blank" rel="noopener">Unduh ${esc(res.product)}</a>` : ''; })()}</div>
       <p style="font-size:13px">Nomor pesanan ${esc(inv)}</p>`);
     return;
   }
