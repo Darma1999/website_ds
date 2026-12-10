@@ -409,7 +409,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="sum"><img id="mdLogo" src="" alt=""><div><b id="mdName"></b><small id="mdSub"></small></div><span class="amt" id="mdPrice"></span></div>
       <div class="fld"><label for="fName">Nama</label><input id="fName" name="name" autocomplete="name" required maxlength="80"></div>
       <div class="fld"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"><small>Kode lisensi dan link unduhan dikirim ke email ini.</small></div>
-      <div class="fld"><label for="fPhone">No. WhatsApp <span style="font-weight:500;color:var(--mute)">(opsional)</span></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"></div>
+      <div class="fld"><label for="fPhone">No. WhatsApp <span style="font-weight:500;color:var(--mute)">(agar lisensi + link unduhan juga dikirim ke WA)</span></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"></div>
       <p class="err" id="fErr" role="alert"></p>
       <button class="btn go" type="submit" id="fGo">Lanjut ke pembayaran</button>
       <p class="note">Bayar pakai QRIS dari m-banking atau e-wallet apa saja.</p>
@@ -769,7 +769,7 @@ async function checkOrder(inv, n) {
   const lama = n >= 60; // ±5 menit
   const cekQ = res && res.status === 'Cek QRIS';
   showStatus(`<div class="ic wait" aria-hidden="true"></div><h3>Menunggu konfirmasi pembayaran…</h3>
-    <p>${cekQ ? 'Pembayaran Anda sedang dicek penjual. Begitu dikonfirmasi, halaman ini berubah otomatis dan kode lisensi + link unduhan dikirim ke email Anda (biasanya beberapa menit, paling lama 1×24 jam). Halaman ini boleh ditutup.' : res && res.status === 'Perlu dicek' ? 'Pembayaran Anda sedang kami periksa. Lisensi akan dikirim ke email setelah dicek.' :
+    <p>${cekQ ? 'Pembayaran Anda sedang dicek penjual. Begitu dikonfirmasi, halaman ini berubah otomatis dan kode lisensi + link unduhan dikirim ke email (dan WhatsApp) Anda (biasanya beberapa menit, paling lama 1×24 jam). Halaman ini boleh ditutup.' : res && res.status === 'Perlu dicek' ? 'Pembayaran Anda sedang kami periksa. Lisensi akan dikirim ke email setelah dicek.' :
       'Setelah membayar, tekan Saya sudah bayar. Halaman ini akan berubah otomatis.'}</p>
     ${lama || (res && res.status === 'Perlu dicek') ? `<p>Sudah bayar tapi belum berubah? Lisensi tetap akan dikirim ke email Anda.</p><div class="row"><a class="btn b-wa" href="${esc(waLink)}" target="_blank" rel="noopener">Chat WhatsApp</a></div>` : ''}
     <p style="font-size:13px">Nomor pesanan ${esc(inv)}</p>`);
