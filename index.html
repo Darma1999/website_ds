@@ -81,6 +81,14 @@ figcaption img{width:28px;height:28px;border-radius:8px}
 .guide h3{font-size:19px;margin:0 0 4px}.guide .for{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.03em;text-transform:uppercase}
 .guide ol{margin:8px 0 0;padding-left:20px;line-height:1.6;font-size:15.5px}.guide li+li{margin-top:6px}
 .gnote{margin-top:18px;color:var(--mute);font-size:15px}
+.qp h3{margin:0 0 4px}.qp .qn{margin:0;color:var(--mute);font-size:15px}
+.qamt{font:800 32px "Plus Jakarta Sans",sans-serif;margin:6px 0 12px;letter-spacing:-.01em}
+.qamt span{color:#e11d48}
+.qimg{background:#fff;border-radius:16px;padding:14px;text-align:center;border:1px solid var(--line)}
+.qimg canvas{width:100%;max-width:280px;height:auto;image-rendering:pixelated;display:block;margin:0 auto}
+.qimg span{display:block;margin-top:6px;font:700 12px system-ui,sans-serif;color:#0b1726;letter-spacing:.06em}
+.qp .row{margin:10px 0}.qp .row .btn{width:100%;border-color:var(--navy);color:var(--navy);background:#fff}
+.qsteps{margin:6px 0 12px;padding-left:20px;font-size:14.5px;line-height:1.55;color:var(--ink)}.qsteps li+li{margin-top:4px}
 .dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
 .dli{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
 .dli img{width:56px;height:56px;border-radius:14px;flex:none}
@@ -275,11 +283,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <div class="head">
       <h2>Cara beli, cuma 3 langkah</h2>
-      <p>Otomatis 24 jam. Begitu pembayaran berhasil, kode lisensi langsung dikirim ke email Anda. Aplikasinya diunduh di bagian <a href="#unduh">Unduh</a>.</p>
+      <p>Bayar dengan QRIS, tekan <b>Saya sudah bayar</b>, lalu kode lisensi + link unduhan dikirim ke email Anda setelah pembayaran dicek (biasanya beberapa menit). Aplikasinya diunduh di bagian <a href="#unduh">Unduh</a>.</p>
     </div>
     <ol class="steps">
       <li><h3>Klik Beli &amp; isi email</h3><p>Pilih aplikasi yang Anda mau, isi nama dan email.</p></li>
-      <li><h3>Scan QRIS</h3><p>Halaman bayar aman DOKU menampilkan kode QRIS. Scan dari aplikasi bank atau e-wallet apa saja.</p></li>
+      <li><h3>Scan QRIS</h3><p>Kode QRIS Mine Software muncul lengkap dengan nominalnya. Scan dari aplikasi bank atau e-wallet apa saja, lalu tekan <b>Saya sudah bayar</b>.</p></li>
       <li><h3>Cek email, unduh &amp; aktifkan</h3><p>Kode lisensi masuk ke email. Unduh aplikasinya di bagian <a href="#unduh">Unduh</a>, pasang, lalu masukkan kodenya. Selesai.</p></li>
     </ol>
     <div class="qris"><span class="qb">QRIS</span><p>Satu kode untuk semua: m-banking (BCA, BRI, Mandiri, BNI, BSI, dll.) dan e-wallet (DANA, OVO, GoPay, ShopeePay, LinkAja). Tidak perlu kartu kredit.</p></div>
@@ -379,7 +387,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <div>
       <h2>Butuh bantuan?</h2>
-      <p>Ada kendala aktivasi, pemasangan, atau email lisensi belum masuk? Chat kami di WhatsApp.<br>Untuk membeli, cukup tekan tombol Beli: lisensi dikirim otomatis ke email.</p>
+      <p>Ada kendala aktivasi, pemasangan, atau email lisensi belum masuk? Chat kami di WhatsApp.<br>Untuk membeli, cukup tekan tombol Beli: lisensi dikirim ke email setelah pembayaran dicek.</p>
     </div>
     <a class="btn b-wa js-wa" href="#">Chat bantuan</a>
   </div>
@@ -404,19 +412,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="fld"><label for="fPhone">No. WhatsApp <span style="font-weight:500;color:var(--mute)">(opsional)</span></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20"></div>
       <p class="err" id="fErr" role="alert"></p>
       <button class="btn go" type="submit" id="fGo">Lanjut ke pembayaran</button>
-      <p class="note">Bayar pakai QRIS · diproses aman oleh DOKU.</p>
+      <p class="note">Bayar pakai QRIS dari m-banking atau e-wallet apa saja.</p>
     </form>
+    <div class="qp" id="qrisBox" hidden>
+      <h3>Scan QRIS untuk membayar</h3>
+      <p class="qn">Bayar <b>tepat</b> sejumlah ini (3 angka terakhir adalah kode unik pesanan Anda):</p>
+      <div class="qamt" id="qAmt"></div>
+      <div class="qimg"><canvas id="qCanvas" width="300" height="300" aria-label="Kode QRIS"></canvas><span>MINE SOFTWARE · QRIS</span></div>
+      <div class="row"><a class="btn b-line" id="qSave" download="QRIS-Mine-Software.png" href="#">Simpan gambar QR</a></div>
+      <ol class="qsteps">
+        <li>Buka aplikasi m-banking atau e-wallet (DANA, OVO, GoPay, ShopeePay, BCA, BRI, dll.) lalu pilih <b>Scan / QRIS</b>.</li>
+        <li>Scan kode di atas. Di HP yang sama? Tekan <b>Simpan gambar QR</b>, lalu pilih gambar dari galeri di aplikasi bayar.</li>
+        <li>Pastikan nominal <b id="qAmt2"></b>, lalu bayar.</li>
+      </ol>
+      <p class="err" id="qErr" role="alert"></p>
+      <button class="btn go" type="button" id="qPaid">Saya sudah bayar</button>
+      <p class="note" id="qInv"></p>
+    </div>
     <div class="st" id="stBox" hidden aria-live="polite"></div>
   </div>
 </div>
 
 
 
+<script src="assets/qrcode.js"></script>
 <script>
 {
 /* ========== PENGATURAN — ubah bagian ini saja ==========
    API   : URL web app Apps Script (Deploy > Manage deployments, akhiran /exec).
-           Pembelian hanya lewat formulir + halaman bayar DOKU (QRIS); WhatsApp khusus bantuan.
+           Pembelian lewat formulir + QRIS Mine Software; WhatsApp khusus bantuan.
    price : harga yang TAMPIL di website. Harga yang DITAGIH diambil dari
            tab "Produk" di Google Sheet, jadi samakan keduanya.            */
 const API = 'https://script.google.com/macros/s/AKfycbxvWq2TDIHSs9rasyh9V6lA6HcfmHAL3LY2TkC0D-w7fjzu11G8ZjDouKiorK4a4wzp/exec';
@@ -581,7 +605,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden
 
 function openBuy(p) {
   current = p;
-  form.hidden = false; stBox.hidden = true; fErr.textContent = '';
+  form.hidden = false; stBox.hidden = true; fErr.textContent = ''; document.getElementById('qrisBox').hidden = true; pesananQ = null;
   document.getElementById('mdTitle').textContent = 'Beli ' + p.name;
   document.getElementById('mdLogo').src = p.logo;
   document.getElementById('mdName').textContent = p.name;
@@ -606,6 +630,76 @@ async function api(body) {
 
 [fName, fEmail].forEach(i => i.addEventListener('input', () => { fErr.textContent = ''; }));
 
+/* ---------- QRIS sendiri (ShopeePay merchant "MINE SOFTWARE") ----------
+   QRIS statis diubah menjadi QRIS bernominal (tag 01 = 12, tag 54 = jumlah, CRC16 dihitung ulang). */
+const QRIS_STATIS = '00020101021126610016ID.CO.SHOPEE.WWW01189360091800243580080208243580080303UMI51440014ID.CO.QRIS.WWW0215ID10266551300150303UMI5204581753033605802ID5913MINE SOFTWARE6006BLITAR61056615162070703A0163042661';
+function crc16(t) {
+  let c = 0xFFFF;
+  for (let i = 0; i < t.length; i++) { c ^= t.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; }
+  return c.toString(16).toUpperCase().padStart(4, '0');
+}
+function qrisNominal(jumlah) {
+  const tlv = []; let i = 0; const s = QRIS_STATIS;
+  while (i < s.length) { const t = s.substr(i, 2), l = +s.substr(i + 2, 2); tlv.push([t, s.substr(i + 4, l)]); i += 4 + l; }
+  const amt = String(Math.round(jumlah));
+  const out = tlv.filter(([t]) => t !== '63' && t !== '54').map(([t, v]) => t === '01' ? [t, '12'] : [t, v]);
+  out.push(['54', amt]);
+  out.sort((a, b) => +a[0] - +b[0]);
+  const body = out.map(([t, v]) => t + String(v.length).padStart(2, '0') + v).join('') + '6304';
+  return body + crc16(body);
+}
+function gambarQR(teks) {
+  const q = qrcode(0, 'M'); q.addData(teks); q.make();
+  const n = q.getModuleCount(), quiet = 4, sel = Math.max(4, Math.floor(600 / (n + quiet * 2)));
+  const cv = document.getElementById('qCanvas'), size = sel * (n + quiet * 2);
+  cv.width = size; cv.height = size;
+  const c = cv.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, size, size); c.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) c.fillRect((k + quiet) * sel, (r + quiet) * sel, sel, sel);
+  document.getElementById('qSave').href = cv.toDataURL('image/png');
+}
+const fmtRp = n => 'Rp ' + Number(n).toLocaleString('id-ID');
+let pesananQ = null;   // { invoice, amount, product, name, email, phone, cadangan }
+
+function tampilQris(q) {
+  pesananQ = q; store.set('ms_qris', JSON.stringify(q));
+  form.hidden = true; stBox.hidden = true;
+  const box = document.getElementById('qrisBox'); box.hidden = false;
+  const t = fmtRp(q.amount);
+  document.getElementById('qAmt').innerHTML = esc(t.slice(0, -3)) + '<span>' + esc(t.slice(-3)) + '</span>';
+  document.getElementById('qAmt2').textContent = t;
+  document.getElementById('qInv').textContent = q.product + ' · nomor pesanan ' + q.invoice;
+  document.getElementById('qErr').textContent = '';
+  gambarQR(qrisNominal(q.amount));
+}
+
+document.getElementById('qPaid').addEventListener('click', async () => {
+  const q = pesananQ; if (!q) return;
+  const b = document.getElementById('qPaid'), qErr = document.getElementById('qErr');
+  b.disabled = true; b.textContent = 'Mengirim konfirmasi…'; qErr.textContent = '';
+  try {
+    if (q.cadangan) {
+      const r = await api({ action: 'saran', app: q.product, type: 'Lainnya', name: q.name, email: q.email,
+        message: 'PEMBAYARAN QRIS – mohon cek & kirim lisensi\nProduk : ' + q.product + '\nNominal: ' + fmtRp(q.amount) +
+          '\nNama   : ' + q.name + '\nEmail  : ' + q.email + '\nNo. HP : ' + (q.phone || '-') + '\nPesanan: ' + q.invoice });
+      if (!r.ok) throw new Error(r.error || 'Gagal');
+      document.getElementById('qrisBox').hidden = true;
+      showStatus(`<div class="ic wait" aria-hidden="true"></div><h3>Pembayaran sedang dicek</h3>
+        <p>Terima kasih! Setelah pembayaran ${esc(fmtRp(q.amount))} kami terima, kode lisensi dan link unduhan dikirim ke <b>${esc(q.email)}</b> (paling lama 1×24 jam).</p>
+        <p style="font-size:13px">Nomor pesanan ${esc(q.invoice)}</p>`);
+      store.set('ms_qris', '');
+      return;
+    }
+    const r = await api({ action: 'qris_paid', invoice: q.invoice });
+    if (!r.ok) throw new Error(r.error || 'Gagal');
+    store.set('ms_pesanan', q.invoice); store.set('ms_qris', '');
+    document.getElementById('qrisBox').hidden = true;
+    history.replaceState(null, '', '?pesanan=' + encodeURIComponent(q.invoice));
+    checkOrder(q.invoice, 0);
+  } catch (err) {
+    qErr.textContent = 'Gagal mengirim konfirmasi. Periksa internet lalu tekan lagi.';
+  } finally { b.disabled = false; b.textContent = 'Saya sudah bayar'; }
+});
+
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const name = fName.value.trim(), email = fEmail.value.trim(), phone = fPhone.value.trim();
@@ -614,20 +708,26 @@ form.addEventListener('submit', async e => {
   fErr.textContent = ''; fGo.disabled = true; fGo.textContent = 'Menyiapkan pembayaran…';
   store.set('ms_nama', name); store.set('ms_email', email);
   try {
-    const res = await api({ action: 'order', product: current.name, name, email, phone });
-    if (!res.ok) throw new Error(res.error || 'Gagal');
-    store.set('ms_pesanan', res.invoice);
-    fGo.textContent = 'Membuka halaman bayar…';
-    location.href = res.url;
+    const res = await api({ action: 'qris_order', product: current.name, name, email, phone });
+    if (res.ok && res.invoice && res.amount) {
+      tampilQris({ invoice: res.invoice, amount: res.amount, product: res.product || current.name, name, email, phone });
+    } else if (res.ok === false && res.error && !/dikenal|tidak ditemukan|aksi|action/i.test(res.error)) {
+      throw new Error(res.error);
+    } else {
+      // Server lama (belum punya fitur QRIS): pesanan dibuat di HP, pemberitahuan lewat email ke penjual.
+      const harga = angka(current.price), kode = 101 + Math.floor(Math.random() * 199);
+      const invoice = 'MSQ-' + Date.now().toString(36).toUpperCase().slice(-6) + '-' + kode;
+      tampilQris({ invoice, amount: harga + kode, product: current.name, name, email, phone, cadangan: true });
+    }
   } catch (err) {
     fErr.textContent = (err && err.message && !/^HTTP|Failed|NetworkError|Load failed/.test(err.message))
-      ? 'Halaman bayar belum bisa dibuka. Coba lagi beberapa menit lagi.'
-      : 'Koneksi gagal. Periksa internet lalu coba lagi.';
+      ? err.message : 'Koneksi gagal. Periksa internet lalu coba lagi.';
+  } finally {
     fGo.disabled = false; fGo.textContent = 'Lanjut ke pembayaran';
   }
 });
 
-function showStatus(html) { form.hidden = true; stBox.hidden = false; stBox.innerHTML = html; }
+function showStatus(html) { form.hidden = true; document.getElementById('qrisBox').hidden = true; stBox.hidden = false; stBox.innerHTML = html; }
 
 async function checkOrder(inv, n) {
   let res;
@@ -643,6 +743,16 @@ async function checkOrder(inv, n) {
       <p style="font-size:13px">Nomor pesanan ${esc(inv)}</p>`);
     return;
   }
+  if (res && res.ok && res.status === 'Ditolak') {
+    showStatus(`<div class="ic bad" aria-hidden="true">!</div><h3>Pembayaran belum kami terima</h3>
+      <p>Kami belum menemukan pembayaran untuk pesanan ${esc(inv)}. Bila Anda sudah membayar, hubungi bantuan dan kirim bukti bayarnya.</p>
+      <div class="row"><a class="btn b-wa" href="${esc(waLink)}" target="_blank" rel="noopener">Hubungi bantuan</a></div>`);
+    return;
+  }
+  if (res && res.ok && res.status === 'Menunggu QRIS') {
+    const simpan = (() => { try { return JSON.parse(store.get('ms_qris') || 'null'); } catch (e) { return null; } })();
+    if (simpan && simpan.invoice === inv) { tampilQris(simpan); return; }
+  }
   if (res && res.ok && (res.status === 'Kedaluwarsa' || res.status === 'Gagal dibuat')) {
     showStatus(`<div class="ic bad" aria-hidden="true">!</div><h3>Pembayaran tidak selesai</h3>
       <p>Waktu pembayaran pesanan ${esc(inv)} sudah habis. Silakan ulangi pembelian.</p>
@@ -657,12 +767,13 @@ async function checkOrder(inv, n) {
     return;
   }
   const lama = n >= 60; // ±5 menit
+  const cekQ = res && res.status === 'Cek QRIS';
   showStatus(`<div class="ic wait" aria-hidden="true"></div><h3>Menunggu konfirmasi pembayaran…</h3>
-    <p>${res && res.status === 'Perlu dicek' ? 'Pembayaran Anda sedang kami periksa. Lisensi akan dikirim ke email setelah dicek.' :
-      'Biasanya hanya beberapa detik setelah Anda membayar. Halaman ini akan berubah otomatis.'}</p>
+    <p>${cekQ ? 'Pembayaran Anda sedang dicek penjual. Begitu dikonfirmasi, halaman ini berubah otomatis dan kode lisensi + link unduhan dikirim ke email Anda (biasanya beberapa menit, paling lama 1×24 jam). Halaman ini boleh ditutup.' : res && res.status === 'Perlu dicek' ? 'Pembayaran Anda sedang kami periksa. Lisensi akan dikirim ke email setelah dicek.' :
+      'Setelah membayar, tekan Saya sudah bayar. Halaman ini akan berubah otomatis.'}</p>
     ${lama || (res && res.status === 'Perlu dicek') ? `<p>Sudah bayar tapi belum berubah? Lisensi tetap akan dikirim ke email Anda.</p><div class="row"><a class="btn b-wa" href="${esc(waLink)}" target="_blank" rel="noopener">Chat WhatsApp</a></div>` : ''}
     <p style="font-size:13px">Nomor pesanan ${esc(inv)}</p>`);
-  if (n < 120) pollTimer = setTimeout(() => checkOrder(inv, n + 1), 5000);
+  if (n < 360) pollTimer = setTimeout(() => checkOrder(inv, n + 1), n < 60 ? 5000 : 15000);
 }
 
 const inv = new URLSearchParams(location.search).get('pesanan');
