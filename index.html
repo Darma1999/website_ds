@@ -340,7 +340,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <h3>Pasang di HP Android</h3>
         <p class="for">MineMap · Catatan Keuangan</p>
         <ol>
-          <li>Untuk MineMap, halaman GitHub terbuka: ketuk file berakhiran <b>.apk</b>. Catatan Keuangan langsung terunduh.</li>
+          <li>Tekan <b>Unduh</b>, file <b>.apk</b> langsung terunduh.</li>
           <li>Buka file yang terunduh. Bila diminta, izinkan <b>"Instal aplikasi tidak dikenal"</b> untuk browser Anda.</li>
           <li>Bila muncul pemeriksaan Play Protect, pilih <b>Pindai</b> lalu <b>Tetap instal</b>.</li>
           <li>Buka aplikasi, tempel kode lisensi, tekan <b>Aktifkan</b> (perlu internet sekali).</li>
@@ -350,7 +350,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <h3>Pasang di laptop Windows</h3>
         <p class="for">MineGeo</p>
         <ol>
-          <li>Halaman GitHub terbuka: klik file <b>MineGeo-Setup-….exe</b>.</li>
+          <li>Klik <b>Unduh</b>, file <b>MineGeo-Setup.exe</b> langsung terunduh.</li>
           <li>Jalankan file itu. Bila muncul "Windows protected your PC", klik <b>More info</b> lalu <b>Run anyway</b>.</li>
           <li>Ikuti pemasangan sampai selesai.</li>
           <li>Buka MineGeo, tempel kode lisensi, klik <b>Aktifkan</b> (perlu internet sekali).</li>
@@ -423,7 +423,7 @@ const API = 'https://script.google.com/macros/s/AKfycbxvWq2TDIHSs9rasyh9V6lA6Hcf
 const WA = '6281249272083';
 const PRODUCTS = [
   {
-    id:'minemap', dl:'https://github.com/Darma1999/minemap-update/releases/latest', dlNote:'APK Android', cat:'tambang', name:'MineMap', sub:'Untuk HP Android', short:'Android · survey lapangan', logo:'assets/logo-minemap.png',
+    id:'minemap', dl:'https://github.com/Darma1999/minemap-update/releases/latest/download/MineMap.apk', dlNote:'APK Android', cat:'tambang', name:'MineMap', sub:'Untuk HP Android', short:'Android · survey lapangan', logo:'assets/logo-minemap.png',
     price:'Rp 20.000', was:'Rp 150.000', per:'sekali bayar · 1 HP', c:'#ff8a3d', c2:'#e8692a',
     shots:[['assets/poster-minemap.jpg','MineMap: aplikasi survey & GIS tambang di genggaman']], mm:true,
     feats:[
@@ -435,7 +435,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id:'minegeo', dl:'https://github.com/Darma1999/minegeo-releases/releases/latest', dlNote:'Installer Windows (.exe)', cat:'tambang', name:'MineGeo', sub:'Untuk laptop / PC Windows', short:'Windows · olah data & desain', logo:'assets/logo-minegeo.png',
+    id:'minegeo', dl:'https://github.com/Darma1999/minegeo-releases/releases/latest/download/MineGeo-Setup.exe', dlNote:'Installer Windows (.exe)', cat:'tambang', name:'MineGeo', sub:'Untuk laptop / PC Windows', short:'Windows · olah data & desain', logo:'assets/logo-minegeo.png',
     price:'Rp 250.000', was:'Rp 10.000.000', per:'sekali bayar · 1 laptop', c:'#4f46e5', c2:'#4f46e5',
     shots:[['assets/minegeo-plan.jpg','MineGeo: tampilan plan dengan kontur DTM'],['assets/minegeo-3d.jpg','MineGeo: tampilan 3D permukaan'],['assets/minegeo-penampang.jpg','MineGeo: penampang dan hitung volume cut/fill']],
     feats:[
